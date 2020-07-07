@@ -133,11 +133,85 @@ SSHの鍵を取得する
 
      -Cオプションで、鍵にコメントを付加できます。なくても問題ありません。
      複数の鍵を管理するときは、何の鍵なのかを分かりやすくするため、コメントを有効的に利用しましょう。
+ 
+- 鍵の生成場所とファイル名を確認する
+
+上記のssh-keygenコマンドを入力すると、生成される鍵のファイル名と出力場所を確認するメッセージが表示されます（※ここで示すファイルのパスはMacの例です。Windowsでは適宜読み替えてください）。
+::
+
+   Enter file in which to save the key (/Users/hoge/.ssh/id_rsa): 
+
+「id_rsa」というファイル名のままでよければ、そのままEnterを押します。今回は、複数の鍵管理を想定し、この鍵がGitHub用であることが分かるよう、ファイル名を変更します。
+::
+
+   Enter file in which to save the key (/Users/hoge/.ssh/id_rsa): /Users/hoge/.ssh/id_rsa_githu
+
+
+- パスフレーズを入力する
+
+次に、パスフレーズを入力します。
+
+空のまま生成することもできますが、セキュリティ面を考えてパスフレーズを指定しておきましょう。GitHubのヘルプでもパスフレーズの利用を推奨しています。
+
+::
+
+    Enter passphrase (empty for no passphrase): 【パスフレーズを入力。画面には表示されません】
+    Enter same passphrase again: 【パスフレーズを入力。画面には表示されません】
+
+パスフレーズの再入力が完了すると、秘密鍵（id_rsa_github）と公開鍵（id_rsa_github.pub）のペアが生成されます。秘密鍵は、自分しかアクセスできない場所で保管しましょう。
+
+.pub拡張子がついている公開鍵は、GitHubなど、SSHで接続したい先のサービスに登録しておくものです。SSH通信をする際に、手元の秘密鍵と通信先に登録してある公開鍵が照合されて、認証が成功します。これにより、秘密鍵を持っている自分のみが通信を許可される仕組みです。
+
+::
+
+     Your identification has been saved in /Users/hoge/.ssh/id_rsa_github.
+     Your public key has been saved in /Users/hoge/.ssh/id_rsa_github.pub.
+     The key fingerprint is:
+     SHA256:【略】 your_email@example.com
+     The key's randomart image is:
+     +---[RSA 4096]----+
+     ...(snip)...
+     +----[SHA256]-----+
+
+生成時に指定した場所に鍵が配置されています。
+::
+
+    $ ls ~/.ssh/id_rsa_github*
+    /Users/hoge/.ssh/id_rsa_github     /Users/hoge/.ssh/id_rsa_github.pub
+
+生成された秘密鍵のパーミッションを600に変更します。
+
+::
+
+   $ chmod 600 ~/.ssh/id_rsa_github
+
+「-rw-------」になっていれば正しいパーミッションに変更できています。
+
+|
+|
+
+
+- 次に、SSHのconfigファイルを編集します。
+GitHubへSSH接続する際に、どの秘密鍵を指定するのかを管理するのが目的です。
+
+以下の設定を、ファイルが存在しない場合は新規作成し、すでにあれば追記します。
+
+::
+
+   $ vim ~/.ssh/config
+
+   Host github
+     HostName github.com
+     User git
+     IdentityFile ~/.ssh/id_rsa_github
+
+この設定により、ssh githubと入力するだけで、ここで指定したホスト名、ユーザー名、秘密鍵が自動で指定されます。
+
+|
 
 
 GitHubのアカウントを作成する
 ---------------------------------
-
 
 
 
