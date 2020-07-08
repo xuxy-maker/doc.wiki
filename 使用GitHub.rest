@@ -21,7 +21,8 @@ git-scm.com
 
 ソフトウェアのバージョン管理システムとして、以前はCVSやSubversionがよく使われていましたが、いまではGitが採用される場合が多いでしょう。
 
-.. image:: ../images/github/20170130132956.png
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132956.png
+  :width: 200
 
 
 一方、GitHubは、Gitを用いたソフトウェア開発プロジェクトのための共有ウェブサービスの名称です。
@@ -30,6 +31,11 @@ How people build software · GitHub
 github.com
 
 Gitでソースコードを管理するだけでなく、GitHub上でレビューをしたり、他のメンバーとコラボレーションしたりすることで、 Gitの真の力が発揮されるでしょう。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130133001.png
+  :width: 200
+
+
 
 Gitはシステム、GitHubはGitを用いたサービス。混同しないようにしましょう。
 
@@ -220,6 +226,11 @@ GitHubのアカウントを作成する
 https://github.com/
 
 まだアカウントを持っていなければ、上記サイトの右側のテキストボックスにそれぞれ、取得したいユーザー名、メールアドレス、設定したいパスワードを入力し、「Sign up for GitHub」をクリックします。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132934.png
+  :width: 200
+
+
 
 次に、無料版か有料版かを選択します。個人で使用するならまずは無料版でよいでしょう。「Unlimited public repositories for free.」を選択し、「Continue」をクリックします。
 
