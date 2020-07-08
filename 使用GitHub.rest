@@ -297,9 +297,219 @@ GitHubを使う
 Gitコマンドでリポジトリをコピーする
 ---------------------------------
 
+それでは、GitとGitHubの基本的な操作を、実際の開発の流れに沿って説明します。先ほど作成した空の「test」リポジトリが存在する段階から始めます。
+
+まず、Gitの作業ディレクトリとして、ソースを配置するディレクトリを任意の場所に用意します。
+
+::
+
+   $ mkdir git
+   $ cd git
+
+
+GitHubで作成したリポジトリ名をコピーする
+-------------------------------------
+
+GitHubのサイトで、リポジトリのページの右側の「Clone or download」をクリックし、「Use SSH」を選択します。
+
+「git@github.com:【ユーザー名】/【リポジトリ名】.git」という文字列をコピーします。
+
+リポジトリをローカルにクローンする
+-------------------------------
+
+
+ローカルのコマンドライン環境で、git cloneコマンドに続けて、いまコピーした文字列を入力します。
+
+::
+
+     $ git clone git@github.com:【ユーザー名】/【リポジトリ名】.git
+       Cloning into '【リポジトリ名】'...
+       remote: Counting objects: 3, done.
+       remote: Total 3 (delta 0), reused 0 (delta 0), pack-reused 0
+       Receiving objects: 100% (3/3), done.
+
+これでクローンが完了しました。リモートリポジトリの内容がローカルにコピーされています。
+
+ローカルリポジトリに移動します。
+::
+
+   $ cd 【リポジトリ名】
+
+
+リポジトリの「ブランチ」について
+------------------------------
+
+作成された段階のリポジトリには、次のように「master」ブランチのみが存在します。
+::
+
+   $ git branch
+     * master
+
+
+Gitで開発する際には、直接masterブランチを修正するのではなく、作業用のブランチを作成して、そちらを修正していきます。新たにブランチを作成することを「ブランチを切る」と呼びます。
+
+Gitのブランチの切り方には、git-flowやGitHub Flowといったワークフローがあります。それぞれメリット・デメリットがあるので、チームメンバーの好みやリリース頻度、リリースフローなどを考慮して、一番やりやすいルールを決めていきましょう。
+
+::
+
+    ブランチ名の命名規則もチームで決めておくと管理しやすいでしょう。RedmineやJIRAでチケット管理をしている場合、そのチケット番号をブランチ名の接頭辞にすると、どの案件の開発なのかが分かりやすくなったりします。
+
+
+
+今回はGitHub Flowを採用し、masterブランチと作業ブランチを使う流れで進めていきます。
+
+
+作業ブランチを作成する
+-------------------
+
+作業ブランチを作成します。ここでは「ファイルを新しく追加する」作業を行うため、ブランチ名は「add-new-file」としておきます。
+::
+
+   $ git branch add-new-file
+
+ブランチが作成されているか確かめます。ここで、アスタリスク（*）が付いているブランチと、付いていないブランチが確認できるでしょう。
+::
+
+   $ git branch
+      add-new-file
+      * master
+
+アスタリスクが付いているブランチが、現在選択中のブランチです。この例では、masterブランチとadd-new-fileブランチが存在し、現在はmasterブランチで作業しているということが分かります。
+
+
+作業したいadd-new-fileブランチに移動します。
+
+::
+
+    $ git checkout add-new-file
+    Switched to branch 'add-new-file'
+
+再度現在のブランチを確認すると、add-new-fileに移動できたことが分かります。
+
+::
+
+   $ git branch
+     * add-new-file
+        master
+
+
+
 
 ファイルを追加してコミットする
 ---------------------------------
+
+このadd-new-fileブランチにファイルを追加してみます。エディタでsample.txtファイルを作成します。
+::
+
+   $ vim sample.txt
+    hoge.
+
+新規に作成したファイルを、バージョン管理の対象（Gitのコミット対象）に追加します。
+
+:: 
+    $ git add sample.txt 
+
+詳細を理解するには「ステージング領域」などの説明が必要になりますが、この段階では「新規ファイルは、コミットする前にaddする必要がある」と覚えておきましょう。
+
+
+**コミットする内容を確認する**
+
+現在行っている修正で、まだコミットをしていない内容を確認します。
+
+::
+
+	$ git status
+	On branch add-new-file
+	Changes to be committed:
+	  (use "git reset HEAD <file>..." to unstage)
+    
+	    new file:   sample.txt
+
+先ほどaddしたので、新規ファイルとしてsample.txtが認識されています。
+
+もし、addを忘れていると、以下のようにコミットの対象にならないUntracked filesとして認識され、修正内容をコミットすることができません。
+::
+
+	$ git status
+	On branch add-new-file
+	Untracked files:
+	  (use "git add <file>..." to include in what will be committed)
+    
+	    sample.txt
+
+
+
+**コミットする**
+
+前述のようにきちんとaddされた状態でコミットします。
+
+::
+
+     $ git commit -a
+
+-aオプションは、ここまでの修正をすべてコミットさせるものです。ファイル個別にコミットすることもできます。
+
+実行すると、Vimが開かれるので、コミットに対するコメントを追加します（※Vim以外のエディタを開くよう設定を変更することもできます）。
+
+	  1 新規ファイルの追加
+	  2 # Please enter the commit message for your changes. Lines starting
+	  3 # with '#' will be ignored, and an empty message aborts the commit.
+	  4 #
+	  5 # Committer: 【ユーザー名】
+	  6 #
+	  7 # On branch add-new-file
+	  8 # Changes to be committed:
+	  9 #   new file:   sample.txt
+	 10 #
+
+
+Vimでコメントを保存、終了すると、コミットが完了します。
+::
+
+	$ git commit -a
+	[add-new-file c55282b] 新規ファイルの追加
+	 1 file changed, 1 insertion(+)
+	 create mode 100644 sample.txt
+ 
+
+この段階でgit statusしてみると、コミットが完了しているので、以下のような状態になります。
+
+::
+
+	$ git status
+	On branch add-new-file
+	nothing to commit, working tree clean
+
+
+**GitHubへプッシュする**
+
+
+この段階では、ローカル環境でコミットが完了しています。この内容を、次のコマンドでGitHubへ反映させます。
+
+::
+
+	$ git push origin add-new-file
+	Counting objects: 3, done.
+	Delta compression using up to 4 threads.
+	Compressing objects: 100% (2/2), done.
+	Writing objects: 100% (3/3), 319 bytes | 0 bytes/s, done.
+	Total 3 (delta 0), reused 0 (delta 0)
+	To github.com:github-sample/test.git
+	 * [new branch]      add-new-file -> add-new-file
+
+
+GitHubのサイトで確認をすると、ブランチの数が2になり、以下のようなモジュールも表示されます。
+
+
+ブランチを切り替えることにより、それぞれの状態をブラウザ上で確認することもできます。
+
+
+
+
+ 
+
+
+
 
 
 プルリクエストしてみる
