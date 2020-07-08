@@ -505,13 +505,124 @@ GitHubのサイトで確認をすると、ブランチの数が2になり、以�
 
 
 
-
- 
-
-
-
-
-
 プルリクエストしてみる
 ---------------------------------
+
+
+基礎知識として説明したように、GitHubはソースコードを通じて開発者がコミュニケーションできることが特徴で、プルリクエスト（pull request）はそのための機能です。
+
+GitHubの画面からプルリクエストを出してみましょう。「Compare & pull request」もしくは「New pull request」をクリックします。
+
+
+新たにコミットしたadd-new-fileブランチから、masterブランチへ向けてプルリクエストを送るため、「base」（リクエスト受信側）が「master」ブランチ、「compare」（リクエスト送信側）が「add-new-file」ブランチとなります。
+
+
+プルリクエストのタイトルと、内容を記載します。内容には、これが何のためのどんな修正なのか、確認できる環境やチケット情報など、必要な情報を詳しく書きましょう。
+
+
+記載できたら「Create pull request」をクリックします。以上の手順で、プルリクエストのページが作成されます。
+
+
+このURLを、プルリクエストを確認してもらいたい開発者や、動作確認をしてもらいたい関係者などに伝えます。
+
+
+
+**プルリクエストを確認する**
+
+本来であれば、プルリクエストを送る開発者と確認する開発者は別の人ですが、ここでは説明のため、自分自身でプルリクエストを確認することにします。
+
+先ほど作成したプルリクエストのページを開いて「Conversation」「Commits」「Files changed」のタブで、それぞれ次の内容を確認しましょう。
+
+「Conversation」では、プルリクエストの説明
+「Commits」では、どんなコミットをされているのか
+「Files changed」では、ファイルにどんな差分があるのか
+気になる点があれば、コメントで指摘・質問します。気になる点がない場合には「問題ない」旨をコメントします。
+
+
+問題の有無だけでなく、効率的なソースコードの書き方や、読みやすい書き方の提案、良いところを褒めるなど、開発者とコミュニケーションをとりましょう。コメントを記載して、「Comment」をクリックします。
+
+
+
+コメントが記載されたら、プルリクエストを送った開発者がそのコメントを確認し、必要があれば再度修正し、コメントを追記します。そして、再度確認をもらいコメントのやり取りを両者納得できるまで繰り返します。
+
+
+
+**プルリクエストの終了とマージ**
+
+プルリクエストのコメントのやり取りが完了したら、プルリクエストを終了させます。「Merge pull request」をクリックしましょう。
+
+
+マージする際のコメントを入力し、「Confirm merge」をクリックします。
+
+
+今回はadd-new-fileブランチからmasterブランチへ向けてのプルリクエストだったので、add-new-fileブランチがmasterブランチにマージされた状態になります。
+
+作業していたブランチが不要であれば「Delete branch」をクリックし、ブランチを削除します。
+
+
+以上で、作業していたadd-new-fileブランチも削除され、修正内容がmasterブランチに反映された状態になります。
+
+
+
+
+**ローカル環境を最新にする**
+
+
+GitHub上でマージとブランチの削除を行いました。しかし、このままではローカル環境はまだ最新状態ではありません。次回の開発に備え最新状態にしてみましょう。
+
+まず、masterブランチに移動します。
+::
+
+	$ git branch
+	* add-new-file
+	  master
+	$ git checkout master
+	Switched to branch 'master'
+	Your branch is up-to-date with 'origin/master'.
+	
+そして、masterブランチをリモート上の最新状態と同期します。
+::
+
+	$ git pull
+	remote: Counting objects: 1, done.
+	remote: Total 1 (delta 0), reused 0 (delta 0), pack-reused 0
+	Unpacking objects: 100% (1/1), done.
+	From github.com:github-sample/test
+	   3a45269..5f5191e  master     -> origin/master
+	Updating 3a45269..5f5191e
+	Fast-forward
+	 sample.txt | 1 +
+	 1 file changed, 1 insertion(+)
+	 create mode 100644 sample.txt
+	 
+先ほどのプルリクエストのマージによって、作業内容がmasterブランチに反映された状態でローカル環境も同期されました。
+
+ローカルの作業ブランチも不要になったので削除します。
+::
+
+	$ git branch -d add-new-file
+	Deleted branch add-new-file (was c55282b).
+	
+もし、マージされる前の状態で削除しようとすると、-dオプションでは以下のようなエラーになります。ローカルのmasterブランチがマージ前の状態であっても同じです。
+
+::
+
+	$ git branch -d add-new-file
+	error: The branch 'add-new-file' is not fully merged.
+	If you are sure you want to delete it, run 'git branch -D add-new-file'.
+	
+マージ前のローカルブランチを強制的に削除したい場合は -dオプションではなく、-Dオプションを使います。
+
+::
+
+	$ git branch -D add-new-file
+	Deleted branch add-new-file (was a7ff9d3).
+
+
+
+
+
+
+
+
 
