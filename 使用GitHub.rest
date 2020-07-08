@@ -21,6 +21,9 @@ git-scm.com
 
 ソフトウェアのバージョン管理システムとして、以前はCVSやSubversionがよく使われていましたが、いまではGitが採用される場合が多いでしょう。
 
+.. image:: ../images/github/20170130132956.png
+
+
 一方、GitHubは、Gitを用いたソフトウェア開発プロジェクトのための共有ウェブサービスの名称です。
 
 How people build software · GitHub
