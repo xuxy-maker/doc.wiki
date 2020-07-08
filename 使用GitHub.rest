@@ -234,9 +234,16 @@ https://github.com/
 
 次に、無料版か有料版かを選択します。個人で使用するならまずは無料版でよいでしょう。「Unlimited public repositories for free.」を選択し、「Continue」をクリックします。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132734.png
+  :width: 400
+
 
 最後は、アンケート画面です。回答して「Submit」するか、そのまま「skip this step」でスキップできます。
 
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132903.png
+  :width: 400
+  
 以上で、ユーザー登録は完了です。
 
 
@@ -252,8 +259,18 @@ https://github.com/
 
 続いて、リポジトリを作成します。「Repository name」欄に作成したいリポジトリ名を入力します。ここでは、テスト用の「test」リポジトリを作成しています。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132949.png
+  :width: 400
+
+
 
 「Initialize this repository with a README」にチェックを入れて「Create repository」をクリックすると、次のような画面が表示されます。リポジトリの完成です。
+
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132828.png
+  :width: 400
+
+
 
 
 GitHubに公開鍵を登録する
@@ -263,13 +280,27 @@ GitHubに公開鍵を登録する
 
 GitHubのページの右上端にあるアイコンをクリックして、アカウントメニューの中にある「Settings」を開きます。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132726.png
+  :width: 400
+
 
 プロフィールの設定画面が開きます。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132752.png
+  :width: 400
+
+
+
 左側のメニューから「SSH and GPG keys」タブを選択します。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132834.png
+  :width: 400
+
 
 「New SSH key」をクリックすると、公開鍵の登録画面が開きます。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132844.png
+  :width: 400
 
 
 
@@ -326,7 +357,16 @@ GitHubで作成したリポジトリ名をコピーする
 
 GitHubのサイトで、リポジトリのページの右側の「Clone or download」をクリックし、「Use SSH」を選択します。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132923.png
+  :width: 400
+
+
 「git@github.com:【ユーザー名】/【リポジトリ名】.git」という文字列をコピーします。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132758.png
+  :width: 400
+
+
 
 リポジトリをローカルにクローンする
 -------------------------------
@@ -514,8 +554,15 @@ Vimでコメントを保存、終了すると、コミットが完了します�
 
 GitHubのサイトで確認をすると、ブランチの数が2になり、以下のようなモジュールも表示されます。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132815.png
+  :width: 400
+
+
 
 ブランチを切り替えることにより、それぞれの状態をブラウザ上で確認することもできます。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132748.png
+  :width: 400
 
 
 
@@ -528,13 +575,26 @@ GitHubのサイトで確認をすると、ブランチの数が2になり、以�
 GitHubの画面からプルリクエストを出してみましょう。「Compare & pull request」もしくは「New pull request」をクリックします。
 
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132819.png
+  :width: 400
+
+
 新たにコミットしたadd-new-fileブランチから、masterブランチへ向けてプルリクエストを送るため、「base」（リクエスト受信側）が「master」ブランチ、「compare」（リクエスト送信側）が「add-new-file」ブランチとなります。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132910.png
+  :width: 400
 
 
 プルリクエストのタイトルと、内容を記載します。内容には、これが何のためのどんな修正なのか、確認できる環境やチケット情報など、必要な情報を詳しく書きましょう。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132806.png
+  :width: 400
+
 
 記載できたら「Create pull request」をクリックします。以上の手順で、プルリクエストのページが作成されます。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132742.png
+  :width: 400
 
 
 このURLを、プルリクエストを確認してもらいたい開発者や、動作確認をしてもらいたい関係者などに伝えます。
@@ -553,7 +613,15 @@ GitHubの画面からプルリクエストを出してみましょう。「Compa
 気になる点があれば、コメントで指摘・質問します。気になる点がない場合には「問題ない」旨をコメントします。
 
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132822.png
+  :width: 400
+
+
 問題の有無だけでなく、効率的なソースコードの書き方や、読みやすい書き方の提案、良いところを褒めるなど、開発者とコミュニケーションをとりましょう。コメントを記載して、「Comment」をクリックします。
+
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132722.png
+  :width: 400
 
 
 
@@ -565,17 +633,28 @@ GitHubの画面からプルリクエストを出してみましょう。「Compa
 
 プルリクエストのコメントのやり取りが完了したら、プルリクエストを終了させます。「Merge pull request」をクリックしましょう。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132732.png
+  :width: 400
+
 
 マージする際のコメントを入力し、「Confirm merge」をクリックします。
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132931.png
+  :width: 400
+
 
 
 今回はadd-new-fileブランチからmasterブランチへ向けてのプルリクエストだったので、add-new-fileブランチがmasterブランチにマージされた状態になります。
 
 作業していたブランチが不要であれば「Delete branch」をクリックし、ブランチを削除します。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132909.png
+  :width: 400
 
 以上で、作業していたadd-new-fileブランチも削除され、修正内容がmasterブランチに反映された状態になります。
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/github/20170130132912.png
+  :width: 400
 
 
 
