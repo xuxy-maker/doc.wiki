@@ -170,6 +170,8 @@ https://sourceforge.net/projects/plantuml/files/latest/download
 
 以下のようなシーケンス図をtest.umlという名前で用意しました。
 
+::
+
 	@startuml
 	Alice -> Bob: test
 	@enduml
