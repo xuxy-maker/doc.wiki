@@ -11,7 +11,7 @@
 *  [nginx-fpm](https://github.com/xuxy-maker/doc/wiki/%E9%85%8D%E7%BD%AEnginx%E4%B8%8Ephp-fpm)
 
 
-## teck
+## tech
 
 
 
