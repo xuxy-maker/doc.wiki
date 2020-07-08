@@ -40,6 +40,10 @@
 	@enduml
 
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/context_module.png
+  :width: 400
+
+
 
 
 要件モデル
@@ -86,6 +90,10 @@
 	@enduml
 
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/requirement.png
+  :width: 400
+
+
 業務モデル
 ---------
 
@@ -108,6 +116,11 @@
 	stop
 	@enduml
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/business.png
+  :width: 400
+
+
+
 
 **入荷業務**
 
@@ -125,6 +138,11 @@
 	note left : <&person> 物流:
 	stop
 	@enduml
+
+
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/nyuka.png
+  :width: 400
 
 
 
@@ -172,6 +190,11 @@
 	@enduml
 
 
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/order.png
+  :width: 400
+
+
+
 概念モデル
 -----------
 
@@ -195,6 +218,9 @@
 
 	仕入れ商品 "*"..o 取引先 : 仕入れる
 	@enduml
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/concept.png
+  :width: 400
 
 
 
@@ -263,6 +289,9 @@
 	}
 	@enduml
 
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/usecase.png
+  :width: 400
 
 
 データモデル
@@ -336,6 +365,13 @@
 
 	取引先 - 商品
 	@enduml
+
+
+
+.. image:: https://github.com/xuxy-maker/doc/wiki/images/plantuml/data_module.png
+  :width: 400
+
+
 
 
 
