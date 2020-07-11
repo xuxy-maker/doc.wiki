@@ -1,0 +1,270 @@
+=======================================
+MariaDB安装
+=======================================
+
+
+.. contents:: 
+   :depth: 3
+
+
+
+
+安装MariaDB
+=======================================
+
+::
+
+	$ sudo apt-get -y update 
+	$ sudo apt-get -y upgrade 
+
+版本确认::
+
+# sudo apt list | grep -i mariadb-server
+
+安装::
+
+	sudo apt install mariadb-server mariadb-client
+
+启动，自动启动设定::
+
+
+	$ sudo systemctl start mariadb
+	$ sudo systemctl enable mariadb # 任意
+
+
+版本确认::
+
+
+	$ mysql --version
+	mysql  Ver 15.1 Distrib 10.5.4-MariaDB, for debian-linux-gnu (x86_64) using readline 5.2
+
+
+
+
+
+
+配置MariaDB
+=======================================
+
+
+初期設定::
+
+
+	$ sudo mysql_secure_installation
+
+		# １つ目: 今のrootパスワードを入力(初めはパスワードが無いのでEnterでOK)
+		Enter current password for root (enter for none): # Enter
+		# 2つ目: rootパスワードを設定するか
+		Set root password? [Y/n] # Enter
+		# 3つ目: 新しいrootパスワードを設定
+		New password: # 新しいパスワードの入力
+		# 4つ目: 新しいパスワードの確認
+		Re-enter new password: # 新しいパスワードを再入力
+		# 5つ目: 匿名ユーザ(初期設定などのために誰でもログインできるユーザ)を削除するか
+		Remove anonymous users? [Y/n] # Enter
+		# 6つ目: rootのリモートログインを禁止するか
+		Disallow root login remotely? [Y/n] # Enter
+		# 7つ目: testデータベース(テスト用の誰でもアクセス可能なデータベース)を削除するか
+		Remove test database and access to it? [Y/n]  # Enter
+		# 8つ目: 権限を管理するテーブルをリロードして、設定をすぐに反映するか
+		Reload privilege tables now? [Y/n] # Enter
+
+
+初期設定としては、サーバとクライアントの最低限の設定のみ実施します。
+
+	* ポート番号設定
+	* 文字化けしないように [client] と [mysqld] に utf8、または utf8mb4 を設定
+	* ソケットのファイルパス設定
+	* データベースの保存先 (データが格納される場所) として datadir=/var/lib/mysql を設定
+	* サーバを識別するための Unique ID 設定
+
+
+
+
+如果需要访问网络中其他系统上的数据库服务器，请允许端口3306。
+
+::
+
+	sudo firewall-cmd --add-service=mysql --permanent
+	sudo firewall-cmd --reload
+
+
+为了使远程连接正常工作，该服务必须侦听IP地址，而不是localhost环回接口。
+
+::
+
+	# Listen on specific IP address in the server
+	bind-address=172.21.200.12
+
+	# Listen on all available interfaces
+	bind-address=0.0.0.0
+
+
+文字コード設定::
+
+		/etc/mysql/mariadb.conf.d/50-server.cnf を以下のように変更
+
+		#
+		# * Character sets
+		#
+		# MySQL/MariaDB default is Latin1, but in Debian we rather default to the full
+		# utf8 4-byte character set. See also client.cnf
+		#
+		character-set-server  = utf8mb4
+		collation-server      = utf8mb4_general_ci
+
+		↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓↓v
+
+		#
+		# * Character sets
+		#
+		# MySQL/MariaDB default is Latin1, but in Debian we rather default to the full
+		# utf8 4-byte character set. See also client.cnf
+		#
+		character-set-server  = utf8mb4
+		collation-server      = utf8mb4_bin
+
+外部からの接続を許す設定::
+
+		$ sudo vim /etc/mysql/mariadb.conf.d/50-server.cnf 
+		として、
+
+
+		・・・ 
+		# Instead of skip-networking the default is now to listen only on
+		# localhost which is more compatible and is not less secure.
+		bind-address            = 127.0.0.1
+		・・・
+		↓変更
+
+		・・・ 
+		# Instead of skip-networking the default is now to listen only on
+		# localhost which is more compatible and is not less secure.
+		#bind-address           = 127.0.0.1
+		bind-address            = 0.0.0.0
+		・・・
+
+
+ユーザとtestdbを作る
+=====================================
+
+::
+
+	$ sudo mysql -u root -p
+
+	
+testdbを作ってみる。::
+
+	MariaDB [(none)]> create database testdb;
+	Query OK, 1 row affected (0.00 sec)
+
+
+Webアプリから接続するためのユーザを作る::
+
+	MariaDB [(none)]>  CREATE USER 'webdb'@'localhost' IDENTIFIED BY 'password';
+	Query OK, 0 rows affected (0.00 sec)
+
+
+権限を設定::
+
+	MariaDB [(none)]> GRANT ALL ON testdb.* TO 'webdb'@'localhost';
+	Query OK, 0 rows affected (0.00 sec)
+
+	MariaDB [(none)]> exit;
+	Bye
+
+
+
+接続してみる::
+
+	$ mysql -u webdb -h localhost -p
+	Enter password: 
+	Welcome to the MariaDB monitor.  Commands end with ; or \g.
+	Your MariaDB connection id is 44
+	Server version: 10.1.44-MariaDB-0ubuntu0.18.04.1 Ubuntu 18.04
+
+	Copyright (c) 2000, 2018, Oracle, MariaDB Corporation Ab and others.
+
+	Type 'help;' or '\h' for help. Type '\c' to clear the current input statement.
+
+	MariaDB [(none)]> use testdb
+	Database changed
+	MariaDB [testdb]> show tables;
+	Empty set (0.00 sec)
+	
+	
+ネットワークのいずれからもアクセス可能とする場合はもうひとつ webdb ユーザを作る::
+
+	MariaDB [(none)]> CREATE USER 'webdb'@'%' IDENTIFIED BY 'password';
+	Query OK, 0 rows affected (0.00 sec)
+
+	MariaDB [(none)]> GRANT ALL ON testdb.* TO webdb@'%';
+	Query OK, 0 rows affected (0.00 sec)
+	
+
+
+ユーザ設定の確認::
+
+	MariaDB [(none)]> select user, host from mysql.user;
+	+----------+-----------+
+	| user     | host      |
+	+----------+-----------+
+	| webdb    | %         |
+	| root     | localhost |
+	| testUser | localhost |
+	| webdb    | localhost |
+	+----------+-----------+
+	4 rows in set (0.00 sec)
+	
+データベースへの権限の割当ができているかどうか::
+
+	MariaDB [(none)]> show grants for 'webdb'@'localhost'
+	+--------------------------------------------------------------------------------------------------------------+
+	| Grants for webdb@localhost                                                                                   |
+	+--------------------------------------------------------------------------------------------------------------+
+	| GRANT USAGE ON *.* TO 'webdb'@'localhost' IDENTIFIED BY PASSWORD '*2470C0C06DEE42FD1618BB99005ADCA2EC9D1E19' |
+	| GRANT ALL PRIVILEGES ON `testdb`.* TO 'webdb'@'localhost'                                        |
+	+--------------------------------------------------------------------------------------------------------------+
+	2 rows in set (0.00 sec)
+
+	MariaDB [(none)]> show grants for `webdb`@'%';
+	+------------------------------------------------------------------------------------------------------+
+	| Grants for webdb@%                                                                                   |
+	+------------------------------------------------------------------------------------------------------+
+	| GRANT USAGE ON *.* TO 'webdb'@'%' IDENTIFIED BY PASSWORD '*2470C0C06DEE42FD1618BB99005ADCA2EC9D1E19' |
+	| GRANT ALL PRIVILEGES ON `testdb`.* TO 'webdb'@'%'                                        |
+	+------------------------------------------------------------------------------------------------------+
+	2 rows in set (0.00 sec)
+
+
+テストテーブル作って動作確認::
+
+	create table if not exists sensor (
+	id SERIAL PRIMARY KEY AUTO_INCREMENT NOT NULL,
+	sensor integer,
+	 temp real,
+	 hemi real,
+	 memo text
+	);
+
+
+テストデータ入れてみる::
+
+	MariaDB [test]> INSERT INTO sensor ( sensor,temp,hemi,memo ) VALUES (1,22.0,85.0,'ストーブON');
+	Query OK, 1 row affected (0.00 sec)
+
+確認::
+
+
+	MariaDB [test]> select * from sensor;
+	+----+--------+------+------+----------------+
+	| id | sensor | temp | hemi | memo           |
+	+----+--------+------+------+----------------+
+	|  1 |      1 |   22 |   85 | ストーブON     |
+	+----+--------+------+------+----------------+
+	1 row in set (0.00 sec)
+
+
+
+
+
