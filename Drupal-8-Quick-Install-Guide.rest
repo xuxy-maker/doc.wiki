@@ -1,0 +1,75 @@
+====================================
+Quick Install Guide (Ubuntu)
+====================================
+
+Drupal 8 has two main parts:
+-Database
+-Code
+
+In very simple terms:
+Database holds all changes you make to the content in the UI.
+The code defines how the content will be rendered and styled among other things.
+
+
+* Install Apache (WebServer)
+
+.. code-block::
+
+          sudo apt-get update
+          sudo apt-get install apache2
+          sudo nano /etc/apache2/apache2.conf
+
+Change 'server_domain_or_IP' to 'localhost:80' on this line:
+
+ServerName server_domain_or_IP
+
+* Download Drupal (Code)
+
+.. code-block::
+
+     https://www.drupal.org/download
+     Put it in a directory of your choosing.
+
+* Link Apache to Drupal
+
+.. code-block::
+
+      sudo nano /etc/apache2/conf/httpd.conf
+      Change to the directory you downloaded Drupal to
+
+* Start Apache
+
+.. code-block::
+
+      sudo service apache2 start
+
+* Install MySQL (Database)
+
+.. code-block::
+
+     sudo apt-get install mysql-server
+
+* Create a new Database
+
+    Login into MySQL
+    CREATE DATABASE example;
+
+* Install PHP (Coding language)
+
+.. code-block::
+
+        sudo apt-get install php libapache2-mod-php php-mcrypt php-mysql php-xml
+
+Go to http://localhost. Follow the prompts to link your database (use the name you created it with and your MySQL credentials).
+
+Now you have a Drupal site!
+Edit the code to change the styling, rendering and many other things.
+Add and create new types of content through the site UI.
+Add modules to add new functionality.
+
+Some guides to get started:
+
+
+
+
+centos 7.6，nginx 1.5.18，php 7.3，drupal 8.8.5
