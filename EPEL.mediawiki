@@ -1,0 +1,179 @@
+<h1 class="it-Header_title" style="box-sizing: inherit; margin: 0px 0px 16px; padding: 0px; font-size: 4rem; font-feature-settings: &quot;palt&quot;; line-height: 1.4; overflow-wrap: break-word; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	CentOSなどで使う、EPELってなんだ？</h1>
+<p>
+	&nbsp;</p>
+<h1 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.8em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	TL;DR</h1>
+<ul style="box-sizing: inherit; margin: 1.5em 0px; padding-right: 0px; padding-left: 1.5em; list-style-position: initial; list-style-image: initial; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit; margin: 0px; padding: 0px;">
+		EPELは、Extra Packages for Enterprise Linuxの略</li>
+	<li style="box-sizing: inherit; margin: 0px; padding: 0px;">
+		エンタープライズLinux用の高品質な追加パッケージセットが含まれている</li>
+	<li style="box-sizing: inherit; margin: 0px; padding: 0px;">
+		Red Hat Enterprise Linux、CentOS、Scientific Linux、Oracle Linuxなどでの利用に限定されるものではない</li>
+	<li style="box-sizing: inherit; margin: 0px; padding: 0px;">
+		使う場合は自己責任で</li>
+</ul>
+<h1 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.8em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	CentOSに関するリポジトリ</h1>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	CentOSおよび、サードパーティ製のリポジトリに関する一覧は、こちらのページに記載があります（完全なリストではないようですが）。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<a href="https://wiki.centos.org/AdditionalResources/Repositories" rel="nofollow noopener" style="box-sizing: inherit; text-decoration-line: none; color: rgb(98, 0, 172); word-break: break-all;" target="_blank">Available Repositories for CentOS</a></p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	大きく、CentOSが提供するリポジトリと、サードパーティ製のリポジトリがあり、EPELはサードパーティ製のリポジトリに該当します。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	サードパーティ製のリポジトリに関する注意点は、こちらです。</p>
+<blockquote style="box-sizing: inherit; margin: 1.5em 0px; padding: 1em 0px 1em 1em; border-left: 5px solid rgb(221, 221, 221); color: rgb(119, 119, 119); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9;">
+		WARNING: These repositories are not provided nor supported by CentOS. The CentOS project has no control over these sites. Many have their own mailing lists, IRC channels, issue trackers, etc. for support issues with their packages.</p>
+</blockquote>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	CentOSのサポート対象外ということです。要するに、利用は自己責任で、と。</p>
+<h1 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.8em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	EPELとは</h1>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	EPEL（Extra Packages for Enterprise Linux）に関するページは、こちら。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<a href="https://fedoraproject.org/wiki/EPEL" rel="nofollow noopener" style="box-sizing: inherit; text-decoration-line: none; color: rgb(98, 0, 172); word-break: break-all;" target="_blank">Extra Packages for Enterprise Linux (EPEL)</a></p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	エンタープライズLinux用の、高品質な追加パッケージが提供されると謳われています。</p>
+<blockquote style="box-sizing: inherit; margin: 1.5em 0px; padding: 1em 0px 1em 1em; border-left: 5px solid rgb(221, 221, 221); color: rgb(119, 119, 119); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9;">
+		Extra Packages for Enterprise Linux (or EPEL) is a Fedora Special Interest Group that creates, maintains, and manages a high quality set of additional packages for Enterprise Linux, including, but not limited to, Red Hat Enterprise Linux (RHEL), CentOS and Scientific Linux (SL), Oracle Linux (OL).</p>
+</blockquote>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	標準のリポジトリでは提供されないパッケージを使うことができますが、利用に関してはCentOSのサードパーティ製のリポジトリに関する記述を考えると、自己責任、ということになります。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	Aboutページ、FAQページも見ておくとよいでしょう。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<a href="https://fedoraproject.org/wiki/About_EPEL" rel="nofollow noopener" style="box-sizing: inherit; text-decoration-line: none; color: rgb(98, 0, 172); word-break: break-all;" target="_blank">About EPEL</a></p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<a href="https://fedoraproject.org/wiki/EPEL/FAQ" rel="nofollow noopener" style="box-sizing: inherit; text-decoration-line: none; color: rgb(98, 0, 172); word-break: break-all;" target="_blank">EPEL/FAQ</a></p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	特にRed Hat社からサポートがあるわけでもない旨が書かれていたりします。</p>
+<blockquote style="box-sizing: inherit; margin: 1.5em 0px; padding: 1em 0px 1em 1em; border-left: 5px solid rgb(221, 221, 221); color: rgb(119, 119, 119); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9;">
+		Is EPEL commercially supported by Red Hat?</p>
+	<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9;">
+		No. EPEL is a volunteer effort from the Fedora community. Just like Fedora itself, Red Hat hosts infrastructure for this project and Red Hat engineers are involved as maintainers and leaders but there are no commercial support contracts or service level agreements provided by Red Hat for packages in EPEL.</p>
+</blockquote>
+<h1 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.8em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	EPELを使う</h1>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	というわけで、利用に関しては自身の判断で、ということにはなりますが、EPELを使いたい場合の確認をしてみましょう。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	確認した環境は、こちら。</p>
+<div class="code-frame" data-lang="shell" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		&nbsp;</div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+<span class="nv" style="box-sizing: inherit;">$ </span><span class="nb" style="box-sizing: inherit; background-color: transparent;">cat</span> /etc/redhat-release 
+CentOS Linux release 7.6.1810 <span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">(</span>Core<span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">)</span>
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	CentOS 7.6です。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	EPELを有効にするには、以下のコマンドを実行します。</p>
+<div class="code-frame" data-lang="shell" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		&nbsp;</div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+<span class="nv" style="box-sizing: inherit;">$ </span><span class="nb" style="box-sizing: inherit; background-color: transparent;">sudo </span>yum <span class="nt" style="box-sizing: inherit; color: rgb(255, 128, 149);">--enablerepo</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>extras <span class="nb" style="box-sizing: inherit; background-color: transparent;">install </span>epel-release
+
+<span class="c" style="box-sizing: inherit; color: rgb(157, 171, 174);">### &quot;--enablerepo=extras&quot;なくても良かった</span>
+<span class="nv" style="box-sizing: inherit;">$ </span><span class="nb" style="box-sizing: inherit; background-color: transparent;">sudo </span>yum <span class="nb" style="box-sizing: inherit; background-color: transparent;">install </span>epel-release
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	この状態で、EPELはすでに使用可能になっています。</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	例えば、RedisをEPELからインストール。</p>
+<div class="code-frame" data-lang="shell" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		&nbsp;</div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+<span class="nv" style="box-sizing: inherit;">$ </span><span class="nb" style="box-sizing: inherit;">sudo </span>yum <span class="nb" style="box-sizing: inherit; background-color: transparent;">install </span>redis
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	できる限り標準のリポジトリからパッケージを使い、EPELを指定した時しか使用したくない方針とする場合は、</p>
+<p style="box-sizing: inherit; margin: 1.5em 0px 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<code style="box-sizing: inherit; background-color: rgb(238, 238, 238); padding: 0.1em 0.4em; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace;">/etc/yum.repos.d/epel.repo</code>を編集して</p>
+<div class="code-frame" data-lang="text" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		&nbsp;</div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+[epel]
+name=Extra Packages for Enterprise Linux 7 - $basearch
+#baseurl=http://download.fedoraproject.org/pub/epel/7/$basearch
+metalink=https://mirrors.fedoraproject.org/metalink?repo=epel-7&amp;arch=$basearch
+failovermethod=priority
+enabled=1
+gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
+
+...
+
+# 省略
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	<code style="box-sizing: inherit; background-color: rgb(238, 238, 238); padding: 0.1em 0.4em; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace;">enabled</code>を<code style="box-sizing: inherit; background-color: rgb(238, 238, 238); padding: 0.1em 0.4em; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace;">0</code>にします。</p>
+<div class="code-frame" data-lang="shell" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		&nbsp;</div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+<span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">[</span>epel]
+<span class="nv" style="box-sizing: inherit;">name</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>Extra Packages <span class="k" style="box-sizing: inherit; color: rgb(235, 210, 71);">for </span>Enterprise Linux 7 - <span class="nv" style="box-sizing: inherit;">$basearch</span>
+<span class="c" style="box-sizing: inherit; color: rgb(157, 171, 174);">#baseurl=http://download.fedoraproject.org/pub/epel/7/$basearch</span>
+<span class="nv" style="box-sizing: inherit;">metalink</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>https://mirrors.fedoraproject.org/metalink?repo<span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>epel-7&amp;arch<span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span><span class="nv" style="box-sizing: inherit;">$basearch</span>
+<span class="nv" style="box-sizing: inherit;">failovermethod</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>priority
+<span class="nv" style="box-sizing: inherit;">enabled</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>0
+<span class="nv" style="box-sizing: inherit;">gpgcheck</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>1
+<span class="nv" style="box-sizing: inherit;">gpgkey</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>file:///etc/pki/rpm-gpg/RPM-GPG-KEY-EPEL-7
+
+...
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	すると、今回の場合、EPEL指定なしではRedisがインストールできなくなります。</p>
+<div class="code-frame" data-lang="shell" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		&nbsp;</div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+<span class="nv" style="box-sizing: inherit;">$ </span><span class="nb" style="box-sizing: inherit;">sudo </span>yum <span class="nb" style="box-sizing: inherit;">install </span>redis
+Loaded plugins: fastestmirror
+Loading mirror speeds from cached hostfile
+ <span class="k" style="box-sizing: inherit; color: rgb(235, 210, 71);">*</span> base: ftp-srv2.kddilabs.jp
+ <span class="k" style="box-sizing: inherit; color: rgb(235, 210, 71);">*</span> extras: ftp-srv2.kddilabs.jp
+ <span class="k" style="box-sizing: inherit; color: rgb(235, 210, 71);">*</span> updates: ftp-srv2.kddilabs.jp
+No package redis available.
+Error: Nothing to <span class="k" style="box-sizing: inherit; color: rgb(235, 210, 71);">do</span>
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	この状態でEPELを使う場合は、<code style="box-sizing: inherit; background-color: rgb(238, 238, 238); padding: 0.1em 0.4em; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace;">--enablerepo=epel</code>と指定しましょう。</p>
+<div class="code-frame" data-lang="shell" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		<button class="code-copy__button" style="box-sizing: inherit; margin: 0px; font-size: 1.5rem; color: rgb(200, 200, 200); border-width: initial; border-style: none; border-color: initial; cursor: pointer; outline: none; padding: 0px; -webkit-appearance: none;"></button></div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+<span class="nv" style="box-sizing: inherit;">$ </span><span class="nb" style="box-sizing: inherit;">sudo </span>yum <span class="nt" style="box-sizing: inherit; color: rgb(255, 128, 149);">--enablerepo</span><span class="o" style="box-sizing: inherit; color: rgb(255, 128, 149);">=</span>epel <span class="nb" style="box-sizing: inherit;">install </span>redis</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px;">
+	&nbsp;</p>
