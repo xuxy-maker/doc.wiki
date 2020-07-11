@@ -1,0 +1,116 @@
+<h2 class="sectionedit2" id="moinmoin_20" style="margin: 0.75em 0px; padding-bottom: 4px; border-bottom: 3px solid rgb(78, 125, 169); color: rgb(0, 0, 0); font-family: &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif; text-align: center;">
+	MoinMoin 2.0 Install</h2>
+<p>
+	&nbsp;</p>
+<p>
+	<strong style="color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">MoinMoin</strong><span style="color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">&nbsp;(モインモイン) は Python で書かれたウィキクローンの一つ。ユルゲン・ヘルマン、トーマス・ヴァルドマンらによって開発された。ライセンスはGPLである。Moinとは北部ドイツ等で話されるフリジア語の挨拶の言葉であり、直訳すると「よき一日を！」という意味である。</span></p>
+<p>
+	&nbsp;</p>
+<p>
+	<a class="urlextern" href="https://ja.wikipedia.org/wiki/MoinMoin" rel="nofollow noopener" style="outline: none; text-decoration-line: none; color: rgb(43, 115, 183); background-repeat: no-repeat; background-position: 0px center; padding: 0px 0px 0px 18px; background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAABdklEQVR4AWMgAVRo1zY3rGk41rC+rqvCBCJWBpPM4WoomLHtdtuv/t9Lfk263TtrQ0t7Oj9cbzZDc/W6s/8T7khD+P+F/8bv29PZlswJVVBu0vPuVZyNYHFZbmAqE1SR0cbjXR6pjGBO58am962Ta3e3ftqy6B5LCcMasOj7gInrm9jBzI4vTX+bfjT/7/4/p/w/zFXybUmt71u4wJzGfxP/t/xvA+KaP2XnQSKVFpWPav/U/6+HKJjz++OVJUDp1n9N/+r+19QyMCz1mPC/8X/X/26Igrn3GiUeL5n/v+F/8//6/9NOMTC0hDUDefP/L4MoOL6ickVeSQ1QqAGooPdBJE/lnloge/fhixBHftFd9bLkR83/+n/1QAXVP8qX1Pyv/L/s/12f/4xQNz8s3Pa/6X/Vvzqgour/5f/r/q//f2fmLy54WP7lfJN74eMSoKIyoNFz/5/+9ar+Px9aZL3Xfjvz7aO3/96+eLvsnSVE7CPhOAYA9nvIX0UoNU8AAAAASUVORK5CYII=&quot;); font-family: Arial, sans-serif; font-size: 14px;" target="_blank" title="https://ja.wikipedia.org/wiki/MoinMoin">MoinMoin - Wikipedia</a></p>
+<p>
+	&nbsp;</p>
+<p>
+	&nbsp;</p>
+<h2 class="sectionedit2" id="moinmoin_20" style="padding: 0px; line-height: 1.2; clear: left; margin: 0px 0px 0.666em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	MoinMoin 2.0</h2>
+<div class="level2" style="margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">
+	<p style="margin: 0px 0px 1.4em; padding: 0px;">
+		<strong>MoinMoin 2.0</strong>&nbsp;は 2019/08/09 現在、開発中であり Python 3.5 以上に対応している。<br />
+		しかし、<strong>quickinstall.py</strong>&nbsp;は&nbsp;<strong>virtualenv</strong>&nbsp;を使用しており、<strong>venv</strong>&nbsp;には対応していない。<br />
+		以下の手順では、<strong>quickinstall.py</strong>&nbsp;が&nbsp;<strong>Python 3.8.0</strong>で&nbsp;<strong>venv</strong>&nbsp;を利用するようにハックしてインストールを行う。</p>
+</div>
+<h3 class="sectionedit3" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	&nbsp;</h3>
+<h3 class="sectionedit3" id="ダウンロード" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	ダウンロード</h3>
+<div class="level3" style="margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">
+	<p style="margin: 0px 0px 1.4em; padding: 0px;">
+		<a class="urlextern" href="https://github.com/moinwiki/moin" rel="nofollow noopener" style="outline: none; text-decoration-line: none; color: rgb(43, 115, 183); background-repeat: no-repeat; background-position: 0px center; padding: 0px 0px 0px 18px; background-image: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAQAAAC1+jfqAAABdklEQVR4AWMgAVRo1zY3rGk41rC+rqvCBCJWBpPM4WoomLHtdtuv/t9Lfk263TtrQ0t7Oj9cbzZDc/W6s/8T7khD+P+F/8bv29PZlswJVVBu0vPuVZyNYHFZbmAqE1SR0cbjXR6pjGBO58am962Ta3e3ftqy6B5LCcMasOj7gInrm9jBzI4vTX+bfjT/7/4/p/w/zFXybUmt71u4wJzGfxP/t/xvA+KaP2XnQSKVFpWPav/U/6+HKJjz++OVJUDp1n9N/+r+19QyMCz1mPC/8X/X/26Igrn3GiUeL5n/v+F/8//6/9NOMTC0hDUDefP/L4MoOL6ickVeSQ1QqAGooPdBJE/lnloge/fhixBHftFd9bLkR83/+n/1QAXVP8qX1Pyv/L/s/12f/4xQNz8s3Pa/6X/Vvzqgour/5f/r/q//f2fmLy54WP7lfJN74eMSoKIyoNFz/5/+9ar+Px9aZL3Xfjvz7aO3/96+eLvsnSVE7CPhOAYA9nvIX0UoNU8AAAAASUVORK5CYII=&quot;);" target="_blank" title="https://github.com/moinwiki/moin">GitHub - moinwiki/moin: MoinMoin Wiki Development (2.0+)</a>&nbsp;より、ソースコードをダウンロードする</p>
+	<p style="margin: 0px 0px 1.4em; padding: 0px;">
+		&nbsp;</p>
+	<div class="level3" style="margin: 0px; padding: 0px;">
+		<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 1em; direction: ltr; background-color: rgb(251, 250, 249); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+&gt; git clone https://github.com/moinwiki/moin.git</pre>
+	</div>
+	<h3 class="sectionedit4" id="quickinstallpy_を_venv_を利用するようにハックする" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em;">
+		quickinstall.py を venv を利用するようにハックする</h3>
+	<div class="level3" style="margin: 0px; padding: 0px;">
+		<p style="margin: 0px 0px 1.4em; padding: 0px;">
+			GitHub からダウンロードした&nbsp;<strong>quickinstall.py</strong>&nbsp;をリネームする。<br />
+			<strong><a class="explain" href="https://ja.wikipedia.org/Linux" style="outline: none; border-bottom: 1px dotted rgb(204, 204, 204); padding-top: 0px; text-decoration-line: none; color: rgb(43, 115, 183);">Linux</a></strong></p>
+		<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 1em; direction: ltr; background-color: rgb(251, 250, 249); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+$ cd moin
+$ mv quickinstall.py quickinstall.py.org</pre>
+		<p style="margin: 0px 0px 1.4em; padding: 0px;">
+			&nbsp;</p>
+		<h3 class="sectionedit4" id="quickinstallpy_を_venv_を利用するようにハックする" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em;">
+			ローカルpython環境の設定</h3>
+		<pre class="code" style="font-size: 1em; margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; direction: ltr; background-color: rgb(251, 250, 249); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+$ pyenv local 3.8.0
+</pre>
+		<p style="margin: 0px 0px 1.4em; padding: 0px;">
+			&nbsp;</p>
+	</div>
+</div>
+<div class="level3" style="margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">
+	<p style="margin: 0px 0px 1.4em; padding: 0px;">
+		以下の&nbsp;<strong>quickinstall.py</strong>&nbsp;を&nbsp;<strong>moin</strong>&nbsp;ディレクトリにダウンロードする。(<strong>quickinstall.py</strong>&nbsp;を差し替える)</p>
+	<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 1em; direction: ltr; background-color: rgb(251, 250, 249); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+$ curl -O https://www.tomoyan.net/_media/python/quickinstall.py
+$ chmod 775 quickinstall.py</pre>
+	<div class="wrap_prewrap plugin_wrap" id="source_code" style="margin: 0px; padding: 0px; box-sizing: border-box; width: 686px;">
+		<dl class="file" style="margin: 0px 0px 1.4em; padding-right: 0px; padding-left: 0px;">
+			<dt style="font-weight: bold; margin: 0px 0px -1px; padding: 0.3em 0.6em 0.1em; background: linear-gradient(rgb(238, 238, 238) 0px, rgb(251, 250, 249) 100%); color: inherit; border-width: 1px; border-style: dashed dashed solid; border-color: rgb(204, 204, 204) rgb(204, 204, 204) rgb(251, 250, 249); border-image: initial; border-top-left-radius: 0.3em; border-top-right-radius: 0.3em; float: left;">
+				<a class="mediafile mf_py" href="https://www.tomoyan.net/_export/code/python/moinmoin?codeblock=4" style="outline: none; background: url(&quot;data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAMAAAAoLQ9TAAAAhFBMVEUAAAD///8AAAAAAAAAAAAAAAAAAAAAAAAzZpmUlJSVlZWZmZkqVH4zZpkvX4/4+Pj5+fn5+fn7+/v8/PwzZplkirFli7Hm5ubn5+fp6enq6urr6+vs7Ozt7e3v7+/w8PDx8fHy8vLz8/P09PT19fX29vb39/f4+Pj5+fn7+/v8/Pz///+1eJgJAAAAFHRSTlMAAAIcIDI0Nn6RkZGbv83x8/X9/b9Y2vAAAACNSURBVBgZBcExTsQwEADA2XV8jg4aBJKp4P/fokuLdEAA2zcTsUomYMxlI6/lFYyPv7lKqO1pjnGet+v6nwrbmyLWmvv2+DMTUioZansvG0SIWernHM82CCKJUYi9NgDkV9ZG73QdM7PB0QEu8YLuoB8gwQFAngDAb+y1ASC+I9blITvgGLeIVUoAmPMOcdYtHctHeLIAAAAASUVORK5CYII=&quot;) 0px center no-repeat transparent; padding: 0px 0px 0px 18px; text-decoration-line: none; color: rgb(43, 115, 183); font-size: 0.875em; font-weight: normal; display: block; min-height: 16px;" title="この部分をダウンロード">moin/quickinstall.py</a></dt>
+		</dl>
+	</div>
+</div>
+<h3 class="sectionedit7" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	&nbsp;</h3>
+<h3 class="sectionedit7" id="インストール" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	インストール</h3>
+<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 14px; direction: ltr; background-color: rgb(251, 250, 249); color: rgb(51, 51, 51); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+$ python3 quickinstall.py</pre>
+<div class="wrap_prewrap plugin_wrap" id="result" style="margin: 0px; padding: 0px; box-sizing: border-box; color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px; width: 686px;">
+	<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 12px; direction: ltr; background-color: rgb(251, 250, 249); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: hidden scroll; overflow-wrap: break-word; border: 1px solid rgb(204, 204, 204); white-space: pre-wrap; height: 200px;">
+</pre>
+	<div>
+		Running quickinstall.py... output messages redirected to m-quickinstall.txt</div>
+	<div>
+		&nbsp;</div>
+	<div>
+		Searching m-quickinstall.txt, important messages are shown below... Do &quot;./m log quickinstall&quot; to see complete log.</div>
+	<div>
+		&nbsp;</div>
+	<div>
+		120 Successfully installed Babel-2.8.0 Flask-1.1.2 Flask-Babel-1.0.0 Flask-Caching-1.9.0 Flask-Script-2.0.6 Flask-Theme-0.3.5 Jinja2-2.11.2 Markdown-3.2.2 MarkupSafe-1.1.1 Werkzeug-1.0.1 XStatic-1.0.2 XStatic-AnyWikiDraw-0.14.2 XStatic-Bootstrap-3.1.1.2 XStatic-CKEditor-3.6.4.0 XStatic-Font-Awesome-4.7.0.0 XStatic-JQuery.TableSorter-2.14.5.2 XStatic-Pygments-2.2.0.1 XStatic-TWikiDraw-moin-2004.10.23.2 XStatic-autosize-1.17.2.1 XStatic-jQuery-3.4.1.0 XStatic-jQuery-File-Upload-4.4.2 XStatic-svg-edit-moin-2012.11.27.1 blinker-1.4 chardet-3.0.4 click-7.1.2 docutils-0.16 emeraldtree-0.10.0 feedgen-0.9.0 flatland-0.9.1 itsdangerous-1.1.0 lxml-4.5.1 moin passlib-1.7.2 pdfminer3-2018.12.3.0 pycryptodome-3.9.8 pygments-2.6.1 python-dateutil-2.8.1 pytz-2020.1 six-1.15.0 sortedcontainers-2.2.2 sqlalchemy-1.3.18 whoosh-2.7.4</div>
+	<div>
+		132 Successfully created or updated venv at /Users/xu/doc/moin-venv-python</div>
+	<div>
+		&nbsp;</div>
+	<div>
+		&gt; &gt; &gt; Type &quot;./m&quot; for menu &lt; &lt; &lt;</div>
+	<div>
+		&nbsp;</div>
+	<div>
+		&nbsp;</div>
+</div>
+<p style="margin: 0px 0px 1.4em; padding: 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">
+	<strong>Linux</strong></p>
+<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 14px; direction: ltr; background-color: rgb(251, 250, 249); color: rgb(51, 51, 51); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+$ ./m sample</pre>
+<h3 class="sectionedit14" id="moin2_の実行" style="padding: 0px; line-height: 1.2; clear: left; font-size: 1.125em; margin: 0px 0px 0.888em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	moin2 の実行</h3>
+<div class="level3" style="margin: 0px; padding: 0px; color: rgb(51, 51, 51); font-family: Arial, sans-serif; font-size: 14px;">
+	<p style="margin: 0px 0px 1.4em; padding: 0px;">
+		<strong>Linux</strong></p>
+	<pre class="code" style="margin-top: 0px; margin-bottom: 1.4em; padding: 0.7em 1em; font-family: Consolas, &quot;Andale Mono WT&quot;, &quot;Andale Mono&quot;, &quot;Bitstream Vera Sans Mono&quot;, &quot;Nimbus Mono L&quot;, Monaco, &quot;Courier New&quot;, monospace; font-size: 1em; direction: ltr; background-color: rgb(251, 250, 249); box-shadow: rgb(204, 204, 204) 0px 0px 0.5em inset; border-radius: 2px; overflow: auto; overflow-wrap: normal; border: 1px solid rgb(204, 204, 204);">
+$ ./m run</pre>
+</div>
+<p>
+	&nbsp;</p>
+<h2 class="sectionedit22" id="参考文献" style="padding: 0px; line-height: 1.2; clear: left; margin: 0px 0px 0.666em; color: rgb(51, 51, 51); font-family: Arial, sans-serif;">
+	参考文献</h2>
+<p>
+	<a href="https://moin-20.readthedocs.io/en/latest/">https://moin-20.readthedocs.io/en/latest/</a></p>
