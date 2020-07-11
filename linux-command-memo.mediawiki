@@ -1,0 +1,346 @@
+<p>
+	&nbsp;</p>
+<p>
+	&nbsp;</p>
+<h1 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.8em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	systemctl</h1>
+<div class="code-frame" data-lang="text" style="box-sizing: inherit; margin: 1.5em -32px; padding: 1em 32px; font-size: 0.9em; position: relative; background-color: rgb(54, 69, 73); color: rgb(227, 227, 227); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	<div class="code-copy" style="box-sizing: inherit; display: flex; position: absolute; right: 32px; transform: translateY(-8px);">
+		<button class="code-copy__button" style="box-sizing: inherit; margin: 0px; font-size: 1.5rem; color: rgb(200, 200, 200); border-width: initial; border-style: none; border-color: initial; cursor: pointer; outline: none; padding: 0px; -webkit-appearance: none;"></button></div>
+	<div class="highlight" style="box-sizing: inherit; padding: 0.5em; overflow-x: auto;">
+		<pre style="box-sizing: inherit; margin-top: 0px; margin-bottom: 0px; padding: 0px; font-size: inherit; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace; color: inherit; background-color: transparent; border: none; border-radius: 0px; line-height: 1.8;">
+NAME
+       systemctl - Control the systemd system and service manager
+
+SYNOPSIS
+       systemctl [OPTIONS...] COMMAND [NAME...]
+
+DESCRIPTION
+       systemctl may be used to introspect and control the state of the &quot;systemd&quot; system and service manager. Please refer to systemd(1) for an introduction into the basic concepts
+       and functionality this tool manages.
+</pre>
+	</div>
+</div>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	これまでサービス起動デーモンとして、SysVinit/Upstart が使われてきたが Red Hat Enterprise Linux 7 や CentOS 7 からは systemd が使われるようになり、それをコントロールするためのコマンド。<br style="box-sizing: inherit;" />
+	サービスは&nbsp;<code style="box-sizing: inherit; background-color: rgb(238, 238, 238); padding: 0.1em 0.4em; font-family: SFMono-Regular, Consolas, &quot;Liberation Mono&quot;, Menlo, Courier, monospace;">Unit</code>&nbsp;という単位で作られる。</p>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin: 0px; padding: 0px; line-height: 1.9; color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif; font-size: 16px;">
+	&nbsp;</p>
+<div>
+	<strong>serviceコマンドとの違い</strong></div>
+<div>
+	正直、本質的な違いはないです。同じような書式で同じようなことができます。</div>
+<div>
+	&nbsp;</div>
+<div>
+	ただ、service コマンドは、実体は init を呼び出すスクリプトなのに対し、systemctl コマンドはネイティブなバイナリコマンドになっています。</div>
+<div>
+	&nbsp;</div>
+<div>
+	このコマンドの使い方をまとめてみます。</div>
+<div>
+	&nbsp;</div>
+<h2 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.6em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	コマンド群</h2>
+<h2 style="box-sizing: inherit; margin: 2.2em 0px 2.4rem; padding: 0px 0px 0.1em; font-size: 1.6em; line-height: 1.5; font-feature-settings: &quot;palt&quot;; cursor: pointer; position: relative; border-bottom: 1px solid rgb(221, 221, 221); color: rgb(51, 51, 51); font-family: -apple-system, &quot;Segoe UI&quot;, &quot;Helvetica Neue&quot;, &quot;Hiragino Kaku Gothic ProN&quot;, メイリオ, meiryo, sans-serif;">
+	&nbsp;</h2>
+<table style="box-sizing: inherit; border-collapse: collapse; border-spacing: 0px; display: block; overflow: auto; margin: 1.5em 0px; border-left-style: solid; border-left-color: rgb(221, 221, 221); font-size: 16px;">
+	<thead style="box-sizing: inherit;">
+		<tr style="box-sizing: inherit; background-color: rgb(238, 238, 238);">
+			<th style="box-sizing: inherit; padding: 8px 10px; text-align: left; background-color: rgb(255, 255, 255); border-top-style: solid; border-top-color: rgb(221, 221, 221); border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204);">
+				操作</th>
+			<th style="box-sizing: inherit; padding: 8px 10px; text-align: left; background-color: rgb(255, 255, 255); border-top-style: solid; border-top-color: rgb(221, 221, 221); border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204);">
+				コマンド</th>
+		</tr>
+	</thead>
+	<tbody style="box-sizing: inherit;">
+		<tr style="box-sizing: inherit; background-color: rgb(238, 238, 238);">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス起動</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl start ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス停止</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl stop ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit; background-color: rgb(238, 238, 238);">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス再起動</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl restart ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービスリロード</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl reload ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit; background-color: rgb(238, 238, 238);">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービスステータス表示</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl status ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス自動起動有効</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl enable ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit; background-color: rgb(238, 238, 238);">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス自動起動無効</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl disable ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス自動起動設定確認</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl is-enabled ${Unit}</td>
+		</tr>
+		<tr style="box-sizing: inherit; background-color: rgb(238, 238, 238);">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				サービス一覧</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl list-unit-files --type=service</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				設定ファイルの再読込</td>
+			<td style="box-sizing: inherit; padding: 8px 10px; border-bottom-style: solid; border-bottom-color: rgb(204, 204, 204); border-right-style: solid; border-right-color: rgb(204, 204, 204); max-width: 600px;">
+				systemctl daemon-reload</td>
+		</tr>
+	</tbody>
+</table>
+<p>
+	&nbsp;</p>
+<h3 style="font-family: Helvetica, 游ゴシック, &quot;Yu Gothic&quot;, sans-serif; margin: 20px 0px; padding: 10px 15px; font-size: 18px; color: rgb(0, 0, 0); line-height: 27px; background-repeat: no-repeat; background-position: left center; border-bottom: 1px solid rgb(192, 192, 192);">
+	ufwコマンド</h3>
+<table style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px 0px 20px; padding: 0px; border-collapse: collapse; border-spacing: 0px; border-top-style: solid; border-top-color: rgb(153, 153, 153); border-right-style: solid; border-right-color: rgb(153, 153, 153); width: 622px; max-width: 100%; color: rgb(0, 0, 0); font-size: medium;">
+	<tbody style="margin: 0px; padding: 0px;">
+		<tr style="margin: 0px; padding: 0px; height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center; height: 18px;">
+				コマンド</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center; height: 18px;">
+				説明</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2); height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw enable</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufwを有効化</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw disable</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufwを無効化</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2); height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw status</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufwの状態とルールを表示</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw status verbose</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufwの状態とルールを表示</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2); height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw allow [xxx]</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ポートを開くルールの追加</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw delete allow [xxx]</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				不要なルールを削除する</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2); height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw app list</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				アプリケーション<wbr style="margin: 0px; padding: 0px;" />の一覧表示</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; height: 18px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ufw help</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; height: 18px;">
+				ヘルプ表示</td>
+		</tr>
+	</tbody>
+</table>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	&nbsp;</p>
+<h1 class="entry-title" style="font-family: Helvetica, 游ゴシック, &quot;Yu Gothic&quot;, sans-serif; margin: 0.67em 0px 20px; padding: 0px; font-size: 30px; line-height: 40px; color: rgb(51, 51, 51);">
+	apt-getによるパッケージのアップデートについて</h1>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	既にインストールされているパッケージのアップデート方法について説明します。</p>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	・コマンド</p>
+<table style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px 0px 20px; padding: 0px; border-collapse: collapse; border-spacing: 0px; border-top-style: solid; border-top-color: rgb(153, 153, 153); border-right-style: solid; border-right-color: rgb(153, 153, 153); width: 622px; max-width: 100%; color: rgb(0, 0, 0); font-size: medium;">
+	<tbody style="margin: 0px; padding: 0px;">
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center;">
+				コマンド</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center;">
+				説明</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get update</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				アップデート可能なパッケージがあるかチェックして、パッケージリスト（ /etc/apt/sources.list）を更新します。</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get check</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				更新するパッケージとインストール済パッケージの間で、問題が起きないかチェックします。</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get upgrade</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				インストールされてるパッケージを更新します。</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get dist-upgrade</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				インストールされてるカーネルの更新(Ubuntu)／ディストリビューションの更新(Debian)。dist-upgrade は、upgrade の機能に加え、新バージョンのパッケージに対する依存関係の変更を行います。</td>
+		</tr>
+	</tbody>
+</table>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	・オプション</p>
+<table style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px 0px 20px; padding: 0px; border-collapse: collapse; border-spacing: 0px; border-top-style: solid; border-top-color: rgb(153, 153, 153); border-right-style: solid; border-right-color: rgb(153, 153, 153); width: 622px; max-width: 100%; color: rgb(0, 0, 0); font-size: medium;">
+	<tbody style="margin: 0px; padding: 0px;">
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center;">
+				コマンド</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center;">
+				説明</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				-s</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				シミュレーションを行います。パッケージの一覧を表示します（削除されるパッケージが確認できます）。</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				-u</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				作業内容の詳細を表示します。</td>
+		</tr>
+	</tbody>
+</table>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	&nbsp;</p>
+<h5 style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px; padding: 15px 0px 0px; font-size: 16px; line-height: 26px; color: rgb(0, 0, 0);">
+	通常のアップデートの手順</h5>
+<ol style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px 0px 20px; padding: 10px 10px 20px 30px; color: rgb(0, 0, 0); font-size: medium;">
+	<li style="margin: 0px; padding: 0px 0px 5px; font-size: 15px; line-height: 26px;">
+		apt-get update ： パッケージリスト（ /etc/apt/sources.list）を更新します。</li>
+	<li style="margin: 0px; padding: 0px 0px 5px; font-size: 15px; line-height: 26px;">
+		apt-get check ： アップデート対象のパッケージで問題が起きないかチェックします。</li>
+	<li style="margin: 0px; padding: 0px 0px 5px; font-size: 15px; line-height: 26px;">
+		apt-get -s upgrade ： シミュレーションを行い、「保留」の有無を確認します。</li>
+	<li style="margin: 0px; padding: 0px; font-size: 15px; line-height: 26px;">
+		apt-get -u upgrade ： パッケージのアップデート。「保留」の有無を確認します。</li>
+</ol>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	パッケージをインストールすると他の依存関係にあるパッケージが削除される場合に「保留（not upgraded）」になります。apt-get upgrade によるアップグレードで保留となってアップグレードできないときは、dist-upgradeを実行します。</p>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	&nbsp;</p>
+<h5 style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px; padding: 15px 0px 0px; font-size: 16px; line-height: 26px; color: rgb(0, 0, 0);">
+	インストールされてるカーネル（ディストリビューション）の更新の手順</h5>
+<ol style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px 0px 20px; padding: 10px 10px 20px 30px; color: rgb(0, 0, 0); font-size: medium;">
+	<li style="margin: 0px; padding: 0px 0px 5px; font-size: 15px; line-height: 26px;">
+		apt-get update： パッケージリスト（ /etc/apt/sources.list）を更新します。</li>
+	<li style="margin: 0px; padding: 0px 0px 5px; font-size: 15px; line-height: 26px;">
+		apt-get -s dist-upgrade： シミュレーションを行い、「保留」の有無を確認します。</li>
+	<li style="margin: 0px; padding: 0px; font-size: 15px; line-height: 26px;">
+		apt-get -u dist-upgrade： パッケージのアップデート。「保留」の有無を確認します。</li>
+</ol>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	&nbsp;</p>
+<h3 style="font-family: Helvetica, 游ゴシック, &quot;Yu Gothic&quot;, sans-serif; margin: 20px 0px; padding: 10px 15px; font-size: 18px; color: rgb(0, 0, 0); line-height: 27px; background-repeat: no-repeat; background-position: left center; border-bottom: 1px solid rgb(192, 192, 192);">
+	<span id="i-2" style="margin: 0px; padding: 0px;">２．パッケージのインストールについて</span></h3>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	・コマンド</p>
+<table style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 0px 0px 20px; padding: 0px; border-collapse: collapse; border-spacing: 0px; border-top-style: solid; border-top-color: rgb(153, 153, 153); border-right-style: solid; border-right-color: rgb(153, 153, 153); width: 622px; max-width: 100%; color: rgb(0, 0, 0); font-size: medium;">
+	<tbody style="margin: 0px; padding: 0px;">
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center;">
+				コマンド</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top; background-color: rgb(178, 235, 221); text-align: center;">
+				説明</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get install パッケージ名</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				パッケージのインストール/更新</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get remove パッケージ名</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				パッケージの削除（設定ファイルは削除されない）</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get purge パッケージ名</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				パッケージの削除（設定ファイルも含めて削除）</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get autoremove</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				使ってないパッケージを見つけて削除</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get clean</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				パッケージをインストールするために拾ってきたアーカイブファイル（apt のパッケージキャッシュ）を削除</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				apt-get autoclean</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				使ってないパッケージのアーカイブファイル（apt のパッケージキャッシュ）を削除</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px; background-color: rgba(220, 220, 220, 0.2);">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				dpkg -l</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				インストール済みのパッケージの一覧表示</td>
+		</tr>
+		<tr style="margin: 0px; padding: 0px;">
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				dpkg --audit</td>
+			<td style="margin: 0px; padding: 10px; border-bottom-style: solid; border-bottom-color: rgb(153, 153, 153); border-left-style: solid; border-left-color: rgb(153, 153, 153); font-size: 13px; line-height: 18px; vertical-align: top;">
+				パッケージの状態を確認する。インストール中断や設定失敗など何らかのエラー状態にあるパッケージを表示する。</td>
+		</tr>
+	</tbody>
+</table>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	&nbsp;</p>
+<p>
+	&nbsp;</p>
+<p style="font-family: メイリオ, Meiryo, &quot;ヒラギノ角ゴ Pro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, &quot;ＭＳ Ｐゴシック&quot;, sans-serif; margin: 5px 0px 0px; padding: 0px; font-size: 15px; line-height: 26px; color: rgb(0, 0, 0);">
+	&nbsp;</p>
