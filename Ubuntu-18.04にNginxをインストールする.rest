@@ -206,9 +206,10 @@ Webサーバーが停止したときに起動するには、次のように入�
 サーバーブロックのセットアップ（推奨）
 ----------------------------------------------
 
-Nginx Webサーバーを使用する場合、server blocks（Apacheの仮想ホストに類似）を使用して構成の詳細をカプセル化し、単一サーバーから複数のドメインをホストできます。 * example.com というドメインを設定しますが、これを*自分のドメイン名に置き換える必要があります。 DigitalOceanを使用したドメイン名の設定の詳細については、https://www.digitalocean.com/community/tutorials/an-introduction-to-digitalocean-dns [DigitalOcean DNSの紹介]をご覧ください。
+Nginx Webサーバーを使用する場合、server blocks（Apacheの仮想ホストに類似）を使用して構成の詳細をカプセル化し、単一サーバーから複数のドメインをホストできます。example.com というドメインを設定しますが、これを自分のドメイン名に置き換える必要があります。 DigitalOceanを使用したドメイン名の設定の詳細については、https://www.digitalocean.com/community/tutorials/an-introduction-to-digitalocean-dns [DigitalOcean DNSの紹介]をご覧ください。
 
-Ubuntu 18.04のNginxには、デフォルトで有効になっているサーバーブロックが1つあり、 /var/www/html のディレクトリからドキュメントを提供するように設定されています。
+Ubuntu18.04のNginxには、デフォルトで有効になっているサーバーブロックが1つあり、 /var/www/html のディレクトリからドキュメントを提供するように設定されています。
+
  これは単一のサイトではうまく機能しますが、複数のサイトをホストしている場合は扱いにくい場合があります。/var/www/htmlを変更する代わりに、/var/www/htmlをデフォルトのままにして、example.comサイトの [var /www]内にディレクトリ構造を作成しましょうクライアント要求が他のサイトと一致しない場合に提供されるディレクトリ。
 
 
