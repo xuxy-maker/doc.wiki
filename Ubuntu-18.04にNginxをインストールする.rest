@@ -1,0 +1,352 @@
+
+
+Ubuntu 18.04にNginxをインストールする方法
+============================================================================
+
+前書き
+---------------
+
+Nginxは、世界で最も人気のあるWebサーバーの1つであり、インターネット上で最大かつ最もトラフィックの多いサイトのホストを担当しています。 ほとんどの場合、Apacheよりもリソースにやさしく、Webサーバーまたはリバースプロキシとして使用できます。
+
+このガイドでは、Ubuntu 18.04サーバーにNginxをインストールする方法について説明します。
+
+前提条件
+---------------------
+
+このガイドを開始する前に、サーバーにsudo特権を持つ通常の非rootユーザーが設定されている必要があります。 通常のユーザーアカウントの設定方法については、https://www.digitalocean.com/community/tutorials/initial-server-setup-with-ubuntu-18-04 [Ubuntu 18.04の初期サーバーセットアップガイド]をご覧ください。
+
+
+
+
+
+Nginxのインストール
+--------------------------------------------------------
+
+NginxはUbuntuのデフォルトリポジトリで利用できるため、 aptパッケージングシステムを使用してこれらのリポジトリからインストールできます。
+
+これはこのセッションでのaptパッケージシステムとの最初のやり取りであるため、最新のパッケージリストにアクセスできるようにローカルパッケージインデックスを更新します。 その後、nginxをインストールできます。
+
+::
+
+	sudo apt update
+	sudo apt install nginx
+	
+
+手順を受け入れた後、 aptはNginxと必要な依存関係をサーバーにインストールします。
+
+
+
+ファイアウォールの調整
+--------------------------------------------------
+
+Nginxをテストする前に、ファイアウォールソフトウェアを調整して、サービスへのアクセスを許可する必要があります。 Nginxは、インストール時に自身をサービスとして「+ ufw +」に登録するため、Nginxへのアクセスが簡単になります。
+
+次のように入力して、 ufwが処理方法を認識しているアプリケーション構成を一覧表示します。
+
+::
+
+	sudo ufw app list
+	
+
+アプリケーションプロファイルのリストを取得する必要があります。
+
+::
+	
+	OutputAvailable applications:
+	 Nginx Full
+	 Nginx HTTP
+	 Nginx HTTPS
+	 OpenSSH
+	 
+
+
+ご覧のとおり、Nginxには3つのプロファイルがあります。
+
+- Nginx Full
+
+	このプロファイルは、ポート80（通常の非暗号化Webトラフィック）とポート443（TLS / SSL暗号化トラフィック）の両方を開きます
+
+- Nginx HTTP
+
+	このプロファイルはポート80のみを開きます（通常の暗号化されていないWebトラフィック）
+
+ 
+- Nginx HTTPS
+
+	このプロファイルはポート443（TLS / SSL暗号化トラフィック）のみを開きます
+
+
+設定したトラフィックを引き続き許可する最も制限の厳しいプロファイルを有効にすることをお勧めします。 このガイドではまだサーバーのSSLを設定していないため、ポート80のトラフィックのみを許可する必要があります。
+
+これを有効にするには、次のように入力します。
+::
+
+     sudo ufw allow 'Nginx HTTP'
+
+次のように入力して、変更を確認できます。
+::
+
+      sudo ufw status
+
+表示された出力で許可されたHTTPトラフィックが表示されるはずです。
+
+:: 
+
+	OutputStatus: active
+
+	To                         Action      From
+	--                         ------      ----
+	OpenSSH                    ALLOW       Anywhere
+	Nginx HTTP                 ALLOW       Anywhere
+	OpenSSH (v6)               ALLOW       Anywhere (v6)
+	Nginx HTTP (v6)            ALLOW       Anywhere (v6)
+
+
+
+
+
+Webサーバーの確認
+------------------------------------------------------------
+
+インストールプロセスの最後に、Ubuntu 18.04がNginxを起動します。 Webサーバーは既に稼働している必要があります。
+
+次のように入力して、 + systemd + initシステムでサービスが実行されていることを確認できます。
+
+::
+
+	systemctl status nginx
+	Output● nginx.service - A high performance web server and a reverse proxy server
+	  Loaded: loaded (/lib/systemd/system/nginx.service; enabled; vendor preset: enabled)
+	  Active:  since Fri 2018-04-20 16:08:19 UTC; 3 days ago
+	    Docs: man:nginx(8)
+	Main PID: 2369 (nginx)
+	   Tasks: 2 (limit: 1153)
+	  CGroup: /system.slice/nginx.service
+	          ├─2369 nginx: master process /usr/sbin/nginx -g daemon on; master_process on;
+	          └─2380 nginx: worker process
+		  
+		  
+上記を見るとわかるように、サービスは正常に開始されているようです。 ただし、これをテストする最良の方法は、実際にNginxからページをリクエストすることです。
+
+デフォルトのNginxランディングページにアクセスして、サーバーのIPアドレスに移動することにより、ソフトウェアが適切に実行されていることを確認できます。 サーバーのIPアドレスがわからない場合は、いくつかの方法で取得できます。
+
+サーバーのコマンドプロンプトでこれを入力してみてください。
+
+::
+
+	ip addr show eth0 | grep inet | awk '{ print $2; }' | sed 's/\/.*$//'
+	
+数行戻ります。 Webブラウザでそれぞれ試して、動作するかどうかを確認できます。
+
+別の方法は、これを入力することです。これにより、インターネット上の別の場所から見たパブリックIPアドレスが得られます。
+
+::
+
+	curl -4 icanhazip.com
+	
+サーバーのIPアドレスがわかったら、ブラウザのアドレスバーに入力します。
+
+::
+
+	crul localhost/index.nginx-debian.html
+	
+デフォルトのNginxランディングページが表示されます。
+
+.. note::
+
+   apacheと混在した場合、ファイルindex.htmlがapacheのページとなっております。
+
+
+このページは、サーバーが正常に実行されていることを示すためにNginxに含まれています。
+	
+
+
+Nginxプロセスの管理
+--------------------------------------------------------------
+
+Webサーバーが稼働しているので、基本的な管理コマンドをいくつか見てみましょう。
+
+Webサーバーを停止するには、次を入力します。
+::
+
+	sudo systemctl stop nginx
+
+
+Webサーバーが停止したときに起動するには、次のように入力します。
+::
+
+	sudo systemctl start nginx
+
+サービスを停止してから再び開始するには、次のように入力します。
+::
+
+	sudo systemctl restart nginx
+
+
+単に設定を変更するだけの場合、Nginxは接続を切断せずにリロードできます。 これを行うには、次を入力します。
+
+::
+
+	sudo systemctl reload nginx
+
+デフォルトでは、Nginxはサーバーの起動時に自動的に起動するように設定されています。 これが望んでいない場合は、次のように入力してこの動作を無効にできます。
+
+::
+
+	sudo systemctl disable nginx
+
+
+ブート時に起動するサービスを再度有効にするには、次を入力できます。
+
+::
+
+	sudo systemctl enable nginx
+
+
+サーバーブロックのセットアップ（推奨）
+----------------------------------------------
+
+Nginx Webサーバーを使用する場合、server blocks（Apacheの仮想ホストに類似）を使用して構成の詳細をカプセル化し、単一サーバーから複数のドメインをホストできます。 * example.com というドメインを設定しますが、これを*自分のドメイン名に置き換える必要があります。 DigitalOceanを使用したドメイン名の設定の詳細については、https://www.digitalocean.com/community/tutorials/an-introduction-to-digitalocean-dns [DigitalOcean DNSの紹介]をご覧ください。
+
+Ubuntu 18.04のNginxには、デフォルトで有効になっているサーバーブロックが1つあり、 /var/www/html のディレクトリからドキュメントを提供するように設定されています。
+ これは単一のサイトではうまく機能しますが、複数のサイトをホストしている場合は扱いにくい場合があります。/var/www/htmlを変更する代わりに、/var/www/htmlをデフォルトのままにして、example.comサイトの [var /www]内にディレクトリ構造を作成しましょうクライアント要求が他のサイトと一致しない場合に提供されるディレクトリ。
+
+
+
+-pフラグを使用して必要な親ディレクトリを作成し、次のように*example.com*のディレクトリを作成します。
+
+
+::
+
+	sudo mkdir -p /var/www//html
+	
+次に、 $USER環境変数を使用してディレクトリの所有権を割り当てます。
+::
+
+	sudo chown -R $USER:$USER /var/www//html
+	
+umaskの値を変更していない場合、Webルートの権限は正しいはずですが、次のように入力して確認できます。
+
+::
+	sudo chmod -R 755 /var/www/
+	
+
+
+Nginxがこのコンテンツを提供するには、正しいディレクティブを使用してサーバーブロックを作成する必要があります。 デフォルトの設定ファイルを直接変更する代わりに、 /etc/nginx/sites-available/で新しい設定ファイルを作成しましょう：
+
+
+::
+
+	sudo nano /etc/nginx/sites-available/
+	
+
+次の構成ブロックに貼り付けます。これはデフォルトに似ていますが、新しいディレクトリとドメイン名に合わせて更新されています。
+
+/etc/nginx/sites-available/example.com
+
+::
+
+	server {
+	       listen 80;
+	       listen [::]:80;
+
+	       root /var/www//html;
+	       index index.html index.htm index.nginx-debian.html;
+
+	       server_name  www.;
+
+	       location / {
+	               try_files $uri $uri/ =404;
+	       }
+	}
+
+
+
+root設定を新しいディレクトリに更新し、 server_nameをドメイン名に更新したことに注意してください。
+
+次に、Nginxが起動時に読み込む「sites-enabled」ディレクトリへのリンクを作成して、ファイルを有効にします。
+
+::
+
+	sudo ln -s /etc/nginx/sites-available/ /etc/nginx/sites-enabled/
+
+
+2つのサーバーブロックが有効になり、 listenおよび server_nameディレクティブに基づいてリクエストに応答するように構成されました（Nginxがこれらのディレクティブを処理する方法の詳細については、https://www.digitalocean.com/community/tutorials/ nginx-server-and-location-block-selection-algorithmsの理解[こちら]）
+
+example.com： example.comおよび www.example.comのリクエストに応答します。
+
+default：他の2つのブロックと一致しないポート80の要求に応答します。
+
+サーバー名を追加することで発生する可能性のあるハッシュバケットメモリの問題を回避するには、 /etc/nginx/nginx.confファイルの単一の値を調整する必要があります。 ファイルを開きます。
+
+
+::
+
+	sudo nano /etc/nginx/nginx.conf
+	
+server_names_hash_bucket_sizeディレクティブを見つけ、 ＃シンボルを削除して行のコメントを外します
+
+/etc/nginx/nginx.conf
+
+::
+
+	...
+	http {
+	   ...
+	   server_names_hash_bucket_size 64;
+	   ...
+	}
+	...
+
+次に、Nginxファイルに構文エラーがないことをテストして確認します。
+
+::
+
+	sudo nginx -t
+	
+完了したら、ファイルを保存して閉じます。
+
+問題がなければ、Nginxを再起動して変更を有効にします。
+
+
+
+重要なNginxファイルとディレクトリ
+-------------------------------------------------------
+
+Nginxサービス自体の管理方法がわかったので、数分かけて、いくつかの重要なディレクトリとファイルに慣れる必要があります。
+
+- コンテンツ
+
+	 /var/www/html：実際のWebコンテンツは、デフォルトでは先ほど見たデフォルトのNginxページのみで構成され、/var/www/htmlディレクトリから提供されます。 これは、Nginx構成ファイルを変更することで変更できます。
+
+
+- サーバー構成
+	/etc/nginx：Nginx設定ディレクトリ。 すべてのNginx構成ファイルはここにあります。
+
+	/etc /nginx/nginx.conf：Nginxのメイン設定ファイル。 これを変更して、Nginxのグローバル構成を変更できます。
+
+	/etc/nginx/sites-available/：サイトごとのサーバーブロックを保存できるディレクトリ。 Nginxは、 sites-enabledディレクトリにリンクされていない限り、このディレクトリにある設定ファイルを使用しません。 通常、すべてのサーバーブロック構成はこのディレクトリで行われ、他のディレクトリにリンクすることで有効になります。
+
+	/etc/nginx/sites-enabled/：有効なサイトごとのサーバーブロックが保存されるディレクトリ。 通常、これらはsites-availableディレクトリにある設定ファイルにリンクすることにより作成されます。
+
+	/etc/nginx/snippets：このディレクトリには、Nginx設定の他の場所に含めることができる設定フラグメントが含まれています。 潜在的に反復可能な構成セグメントは、スニペットにリファクタリングするための良い候補です。
+
+- サーバーログ
+
+	/var/log/nginx/access.log：Webサーバーへのすべてのリクエストは、Nginxが別の方法で設定されていない限り、このログファイルに記録されます。
+
+	/var/log/nginx/error.log：Nginxエラーはすべてこのログに記録されます。
+
+
+結論
+-------------
+
+Webサーバーがインストールされたので、提供するコンテンツの種類と、より豊かなエクスペリエンスを作成するために使用するテクノロジに関する多くのオプションがあります。
+
+より完全なアプリケーションスタックを構築する場合は、https://www.digitalocean.com/community/tutorials/how-to-install-linux-nginx-mysql-php-lemp-stackのこの記事をご覧ください。 -ubuntu-18-04 [Ubuntu 18.04でLEMPスタックを構成する方法]。
+
+
+
+
+
+
