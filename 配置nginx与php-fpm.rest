@@ -2,6 +2,10 @@
 nginx と PHP-FPM の仕組みをちゃんと理解しながら PHP の実行環境を構築する
 ==========================================================================
 
+
+*2020/07: php7.4となっている*
+
+ 
 https://qiita.com/kotarella1110/items/634f6fafeb33ae0f51dc
 
 .. contents:: 
@@ -191,6 +195,49 @@ PHP の実行環境を構築してみる
 
 基本的な設定
 -----------------------------
+
+2020/07の確認
+::
+
+    service name:  php7.4-fpm
+    unix socketが利用されている：　/run/php/php7.4-fpm.sock
+
+- service確認
+
+::
+
+    $ sudo systemctl list-unit-files --type=service | grep php
+    php7.4-fpm.service                     enabled        
+    phpsessionclean.service                static     
+
+
+::
+
+	sudo systemctl status  php7.4-fpm
+	
+	● php7.4-fpm.service - The PHP 7.4 FastCGI Process Manager
+	   Loaded: loaded (/lib/systemd/system/php7.4-fpm.service; enabled; vendor preset: enabled)
+	   Active: active (running) since Sat 2020-07-11 16:30:42 UTC; 14h ago
+	     Docs: man:php-fpm7.4(8)
+	 Main PID: 14321 (php-fpm7.4)
+	   Status: "Processes active: 0, idle: 2, Requests: 0, slow: 0, Traffic: 0req/sec"
+	    Tasks: 3 (limit: 2344)
+	   CGroup: /system.slice/php7.4-fpm.service
+	           ├─14321 php-fpm: master process (/etc/php/7.4/fpm/php-fpm.conf)
+	           ├─14349 php-fpm: pool www
+	           └─14351 php-fpm: pool www
+
+	Jul 11 16:30:42 vagrant systemd[1]: Starting The PHP 7.4 FastCGI Process Manager...
+	Jul 11 16:30:42 vagrant systemd[1]: Started The PHP 7.4 FastCGI Process Manager.
+
+
+- socket確認
+
+::
+
+     $ netstat -a --unix | grep fpm
+     unix  2      [ ACC ]     STREAM     LISTENING     52703    /run/php/php7.4-fpm.sock
+
 
 ::
 
