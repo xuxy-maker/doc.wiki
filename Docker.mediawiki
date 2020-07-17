@@ -1,0 +1,1327 @@
+<h1 class="entry-header-title" style="box-sizing: inherit; font-size: 2.5rem; margin: 0.67em 0px 0px; clear: both; color: rgb(255, 255, 255); line-height: 1.5; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<span style="color:#000000;"><strong>Docker</strong></span></h1>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</h2>
+<p>
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	世の中が当たり前のようにDockerを使うような状況になっている中で、いざ使おうとして苦戦している人を周りでも見かけます。また、最近では、AWSやAzureなどのクラウドサービスでもDockerやコンテナ管理ツールが簡単に使えるサービスが増えてきています。ローカルやオンプレなどで動かしていたコンテナ環境を、クラウド上にデプロイすることも容易になってきています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そのため、今後もDockerを使った開発、構築は増えてくるのではないかと思いますので、このタイミングでDockerについての良さや使い方を知っていただけるとよいと思っています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	連載の中では、以下のような内容を紹介していく予定です。</p>
+<ul style="box-sizing: inherit; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit;">
+		Dockerとはどういうものなのか</li>
+	<li style="box-sizing: inherit;">
+		<a href="https://cloud.sakura.ad.jp/?utm_source=knowledge13265&amp;utm_medium=cpc" rel="noopener noreferrer" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">さくらのクラウド</a>を使ってDockerのインストール</li>
+	<li style="box-sizing: inherit;">
+		Dockerコンテナを立ち上げて操作してみる</li>
+	<li style="box-sizing: inherit;">
+		Dockerイメージの作成</li>
+	<li style="box-sizing: inherit;">
+		複数のコンテナ間通信</li>
+	<li style="box-sizing: inherit;">
+		ホストとコンテナとの関係（ボリューム共有やネットワーク関係など）</li>
+	<li style="box-sizing: inherit;">
+		実際使ってみた際の嵌りどころ</li>
+</ul>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerとは何か、何が良いのか</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	では、Dockerとはどういうもので、具体的にどのようなことができ、何が便利なのでしょうか。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerは、インフラ関係やDevOps界隈で注目されている技術の一つで、Docker社が開発している、コンテナ型の仮想環境を作成、配布、実行するためのプラットフォームです。<br style="box-sizing: inherit;" />
+	（<a href="https://www.docker.com/what-docker" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">https://www.docker.com/what-docker</a>）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerは、Linuxのコンテナ技術を使ったもので、よく仮想マシンと比較されます。VirtualBoxなどの仮想マシンでは、ホストマシン上でハイパーバイザを利用しゲストOSを動かし、その上でミドルウェアなどを動かします。それに対し、コンテナはホストマシンのカーネルを利用し、プロセスやユーザなどを隔離することで、あたかも別のマシンが動いているかのように動かすことができます。そのため、軽量で高速に起動、停止などが可能です。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="VMとコンテナ比較" class="wp-image-13296 size-large aligncenter" height="387" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/01/VM_Container-680x387.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/01/VM_Container-680x387.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/01/VM_Container-440x251.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/01/VM_Container-768x437.jpg 768w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、Dockerはミドルウェアのインストールや各種環境設定をコード化して管理します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これはInfrastracture as Code(IaC)と呼ばれていて、ソフトウェア開発で実施されてきた構成管理や自動化などを、サーバーの各種設定やミドルウェアのインストールなどにも適用したものです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これらにより、以下のような利点が生まれます。</p>
+<ol style="box-sizing: inherit; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit;">
+		コード化されたファイルを共有することで、どこでも誰でも同じ環境が作れる。</li>
+	<li style="box-sizing: inherit;">
+		作成した環境を配布しやすい。</li>
+	<li style="box-sizing: inherit;">
+		スクラップ＆ビルドが容易にできる。</li>
+</ol>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	例えば、開発環境(Windows上)では動いていたけどLinuxで動かなかった、といったケースも、開発工程からDockerを活用していくことで防ぎやすくなります。そして、開発工程の中で使っていた環境をそのまま本番環境に持っていくことも可能なため、環境差分が少なく、環境による問題を減らすことができます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	作成したDockerイメージを他の人にも渡して使ってもらうことで、各自の環境のバージョンずれ防止や、開発環境準備の短縮化にもつながります。開発環境の準備で、説明不足や手順ミスで、丸一日かかったとなってしまうのはもったいないですよね。私自身も、開発環境からDockerを使っていて、新規メンバ参画時のコスト削減や、環境依存問題を減らせて、役立っています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、クラスタ構成を構築する場合も、Dockerイメージがあれば、それを起動する名前（コンテナ名）などを変えるだけで、<br style="box-sizing: inherit;" />
+	複数の環境（コンテナ）を起動できるので、一から手順に沿って環境を作る作業もなくなり、クラスタ構成を構築するのも容易になります。これは、コンテナを管理するオーケストレーションツールを使うことで、より運用が楽になります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	最近では、オーケストレーションツールとしてKubernetes（<a href="https://kubernetes.io/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">https://kubernetes.io/</a>）が注目を浴びていて、Dockerでネイティブでサポートされることになり、話題にもなりました。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	さらに、コード化したもの(Dockerfile)を構成管理し、それをCIツール（JenkinsやCircleCIなど）で、ビルド（Dockerイメージの作成）、デプロイ（コンテナの起動）、環境のテスト（Serverspecなど）、画面試験（Seleniumなど）を毎日実行すれば、環境面の確認も含めて安心して開発を進められるようにもなります。このサイクルを回せると、いざ環境を構築するとなった際に「アプリを動かすのに何のパッケージが必要なの？」と慌てることも減らせて、開発・リリースサイクルも安定してくると思います。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このように、Dockerを使うことで安定した開発を進めたり、リリースサイクルの改善にも役立つので、ぜひ使ってみていただきたいと思っています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	説明ばかりでは退屈だと思いますので、実際にいくつかコマンドを実行して動かしてみます。（今回は、実行例のみで、インストールや詳細は次回以降に説明していく予定です。）</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerコンテナ実行例</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerのイメージ（仮想マシンでいうところのVMイメージ）は、Web上のDocker Hubで公開されています。そこからDockerイメージを取得してくれば、すでに必要なミドルウェアなどがインストールされた状態のDockerコンテナを起動でき、すぐに使用できます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	例として、<strong style="box-sizing: inherit;">Nginx</strong>のDockerイメージを使ってWebサーバーを立ててみましょう。Dockerがインストールされた環境で以下を実行します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<code style="box-sizing: inherit; font-family: Monaco, Consolas, &quot;Andale Mono&quot;, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 0.9375rem; font-weight: bold; background: rgb(255, 255, 153); padding: 4px 8px;">docker run --name some-nginx -d -p 8080:80 nginx</code></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このコマンドを打つだけで、</p>
+<ol style="box-sizing: inherit; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit;">
+		Nginxがインストール済みのDockerイメージを取得</li>
+	<li style="box-sizing: inherit;">
+		取得したDockerイメージでコンテナ起動</li>
+	<li style="box-sizing: inherit;">
+		コンテナの中でNginx起動</li>
+</ol>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	を実施してくれます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	あとはブラウザで「http://&lt;IPアドレス&gt;:8080/」を開けば、Webサーバーにアクセスできます。必要なファイルや設定を含めたDockerイメージを作っておけば、上記のコマンドくらいで、必要なWebサーバを起動することができます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="Nginx" class="aligncenter wp-image-13272 size-medium" height="240" sizes="(max-width: 440px) 100vw, 440px" src="https://knowledge.sakura.ad.jp/images/2018/01/nginx-440x240.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/01/nginx-440x240.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/01/nginx.jpg 637w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="440" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	他の例として、<strong style="box-sizing: inherit;">WordPress</strong>のコンテナを動かしてみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<code style="box-sizing: inherit; font-family: Monaco, Consolas, &quot;Andale Mono&quot;, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 0.9375rem; font-weight: bold; background: rgb(255, 255, 153); padding: 4px 8px;">docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:5.7</code><br style="box-sizing: inherit;" />
+	<code style="box-sizing: inherit; font-family: Monaco, Consolas, &quot;Andale Mono&quot;, &quot;DejaVu Sans Mono&quot;, monospace; font-size: 0.9375rem; font-weight: bold; background: rgb(255, 255, 153); padding: 4px 8px;">docker run --name some-wordpress -e WORDPRESS_DB_PASSWORD=my-secret-pw --link some-mysql:mysql -d -p 8080:80 wordpress</code></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでWordPress環境が起動しました。あとはブラウザで「http://&lt;IPアドレス&gt;:8080/」とアクセスすれば、WordPressが使えてしまいます。（以下では各種設定の画面は省略しています。）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このように、数コマンドで簡単にWebサーバーや、あるアプリが動いた環境を構築できてしまいます！</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ツールがインストール済みのDockerイメージはいろいろと公開されています。例えば、CIツールの<strong style="box-sizing: inherit;">Jenkins</strong>や、プロジェクト管理ツールの<strong style="box-sizing: inherit;">Redmine</strong>などもDockerイメージとして公開されており、上記と同程度のコマンドで起動することができます。そのためDockerを使えば、ちょっと気になったツールを上記のようにすぐ使用できるので、とても便利に感じています。（公式として公開されているDockerイメージと、個人が公開しているものがあるので、どれを使うかは注意が必要です。）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	上記は一般に公開されているDockerイメージを使いましたが、自分でDockerイメージを作成することができます。それを他の人にも取得してもらえば、簡単に同じ環境を作ることができるのです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、上記はデータベースとしてのMySQLコンテナとWordPressコンテナが分かれています。そのため、「WordPressのバージョンを上げたい」といった場合には、WordPressの新しいバージョンのコンテナをもう一つ起動し、問題なければ、古いWordPressコンテナを削除する、という段取りを踏めば、切り戻しなどもしやすいため、バージョンアップなどの対応も敷居が下がるのもよいと思ってます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="" class="size-medium wp-image-13337 aligncenter" height="304" sizes="(max-width: 440px) 100vw, 440px" src="https://knowledge.sakura.ad.jp/images/2018/02/WordPress_VersionUp-440x304.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/02/WordPress_VersionUp-440x304.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/02/WordPress_VersionUp-768x531.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/02/WordPress_VersionUp-680x470.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/02/WordPress_VersionUp.jpg 1329w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="440" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次回からは、<a href="https://cloud.sakura.ad.jp/?utm_source=knowledge13265&amp;utm_medium=cpc" rel="noopener noreferrer" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">さくらのクラウド</a>を使用して、実際にDockerのインストールを行い、上記のように実際に各種コンテナを動かしてみる予定です。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	はじめに</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<a href="https://knowledge.sakura.ad.jp/13265/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">第一回</a>では、Dockerとはどのようなもので、何が良いのか紹介しました。今回の第二回では、実際にDockerをインストールして、Dockerコンテナを動かし、Dockerイメージとコンテナの関係、コンテナの基本操作について説明します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、無償版のDocker CE (Docker Community Edition) を使います。Docker EE (Docker Enterprise Edition)という商用版もあり、詳細については、<a href="https://www.creationline.com/docker/docker-enterprise-edition" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker Enterprise Edition</a>を参照していただくとよいと思います。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	サーバー準備</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerを使用する環境を準備しましょう。本連載では、CentOSを前提として説明していきます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<a href="https://cloud.sakura.ad.jp/?utm_source=knowledge13795&amp;utm_medium=cpc" rel="noopener noreferrer" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">さくらのクラウド</a>を利用する場合は、<a href="https://knowledge.sakura.ad.jp/5970/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">仮想サーバと仮想ディスク ? 「さくらのクラウド入門」(1)</a>を参照していただくとよいと思います。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker for Mac/Windowsなどを使っても、Dockerを動かすことはできますので、その場合は、<a href="https://docs.docker.com/docker-for-windows/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Get started with Docker for Windows</a>・<br style="box-sizing: inherit;" />
+	<a href="https://docs.docker.com/docker-for-mac/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Get started with Docker for Mac</a>を参照ください。（Docker for Windowsは、64bit Windows 10 Proの環境が必要です。）</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerのセットアップ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	yumのリポジトリ設定などを行って、Docker CEをインストールします。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerインストールのためのリポジトリ設定</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まず、yum-utilsと、devicemapperで必要とされるパッケージをインストールします。Dockerとdevicemapperの関係について詳しく知りたい方は、<a href="http://docs.docker.jp/engine/userguide/storagedriver/device-mapper-driver.html#docker-devicemapper" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker で devicemapper を使う設定</a>を参照ください。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# yum install -y yum-utils \
+  device-mapper-persistent-data \
+  lvm2
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker CEをインストールするため、yumのリポジトリを追加します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# yum-config-manager \
+    --add-repo \
+    https://download.docker.com/linux/centos/docker-ce.repo
+
+# ll /etc/yum.repos.d/
+合計 32
+-rw-r--r--. 1 root root 1664 4月 1 2015 CentOS-Base.repo
+-rw-r--r--. 1 root root 1309 4月 1 2015 CentOS-CR.repo
+-rw-r--r--. 1 root root 649 4月 1 2015 CentOS-Debuginfo.repo
+-rw-r--r--. 1 root root 1331 4月 1 2015 CentOS-Sources.repo
+-rw-r--r--. 1 root root 1002 4月 1 2015 CentOS-Vault.repo
+-rw-r--r--. 1 root root 290 4月 1 2015 CentOS-fasttrack.repo
+-rw-r--r--. 1 root root 2424 2月 24 09:32 <strong style="box-sizing: inherit;">docker-ce.repo
+</strong></pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	docker-ce.repoが追加されていることが確認できます。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerインストール</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker CEをインストールします。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# yum install docker-ce
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでDocker CEがインストールできました。以下のコマンドでインストールされているか確認しておきましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# yum list installed | grep docker-ce
+docker-ce.x86_64 17.12.0.ce-1.el7.centos @docker-ce-stable</pre>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerサービスの起動</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerサービスを起動します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# systemctl start docker
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerサービスが起動しているか確認しましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# systemctl status docker
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでサービス自動起動設定をしておくと、マシン再起動後も自動でDockerサービスが起動されます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# systemctl enable docker
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでDockerについての情報を見ることができます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker info
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでDockerを使用する準備が整いました。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerコンテナの基本操作</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	公開されているDockerイメージを使用し、コンテナの基本的な操作を行ってみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、公開されているDockerイメージの取得、それをもとにコンテナを起動、起動の確認ができたら、コンテナの停止・削除、Dockerイメージの削除を行い、基本となるDockerイメージ、コンテナのライフサイクルを確認しましょう。<br style="box-sizing: inherit;" />
+	<img alt="docker_images_container" class="aligncenter wp-image-13863 size-large" height="395" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/02/docker_image_container-680x395.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/02/docker_image_container-680x395.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/02/docker_image_container-440x255.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/02/docker_image_container-768x446.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/02/docker_image_container.jpg 1452w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	初期状態の確認</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでローカル環境のDockerイメージの一覧を確認できます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker images
+REPOSITORY   TAG   IMAGE   ID   CREATED   SIZE
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	現状ではヘッダーのみで、何も表示されません。<br style="box-sizing: inherit;" />
+	「<a href="https://hub.docker.com/explore/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker Hub</a>」という、公開されているDockerイメージを管理しているところからダウンロードしたり、自分でDockerイメージを作成したりすることで初めて一覧に表示されます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでは、ローカル環境のDockerコンテナの一覧を確認できます。（Dockerコンテナとは、Dockerイメージをもとに起動させたコンテナのことを指します。）</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker ps -a
+CONTAINER ID   IMAGE   COMMAND   CREATED   STATUS   PORTS   NAMES
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ起動はまだ行っていないため、この結果も同様にヘッダーのみしか表示されません。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	hello-worldイメージを使ってコンテナを動かしてみる</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、以下のコマンドを実行し、<span style="box-sizing: inherit; font-size: 0.875rem;">公開されているhello-worldというDockerイメージを取得、コンテナを起動させます。</span></p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run hello-world
+Unable to find image &#39;hello-world:latest&#39; locally  ・・・①
+latest: Pulling from library/hello-world           ・・・②
+ca4f61b1923c: Pull complete
+Digest: sha256:083de497cff944f969d8499ab94f07134c50bcf5e6b9559b27182d3fa80ce3f7
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!   ・・・③
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the &quot;hello-world&quot; image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://cloud.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/engine/userguide/</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これだけだと何が起きたのかわかりにくいですね。簡単に説明していきます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	実行コマンドの「docker run」は、Dockerイメージを使用して、コンテナを起動するコマンドです。今回で言えば、「hello-world」というDockerイメージを使用して、コンテナを起動させようとしています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	しかし、①に出力されているように、最初はローカル環境にはDockerイメージはありません。そのため、Docker Hubに探しに行き、存在すればDockerイメージをダウンロードします。それが②の部分になります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	hello-worldイメージのダウンロードが完了したら、そのイメージを使用してコンテナを起動させています。このhello-worldイメージは、コンテナ起動をしたら、コンテナの中で③以降のメッセージを出力するようなDockerイメージとなっています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	（実は、今説明したことが、出力内容の1.～4.に書かれていますね。）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下を実行してDockerイメージが取得できているか確認しましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker images
+REPOSITORY    TAG      IMAGE ID       CREATED        SIZE
+hello-world   latest   f2a91732366c   3 months ago   1.85kB
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今度は、hello-worldという行がありますね。これが、先ほどのdocker runコマンドを実行して、Docker HubからダウンロードしたDockerイメージです。また、今回はdocker runコマンドを実行して、Dockerイメージのダウンロードからコンテナの起動まで実行されましたが、以下のコマンドで、Dockerイメージのダウンロードだけを行うことも可能です。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker pull?hello-world
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次にコンテナの状態を見てみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker ps -a
+CONTAINER ID   IMAGE         COMMAND    CREATED          STATUS                      PORTS   NAMES
+c1b9013f9f66   hello-world   &quot;/hello&quot;   27 minutes ago   Exited (0) 27 minutes ago           distracted_swirles
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	一行出力されていますね。<br style="box-sizing: inherit;" />
+	左から、コンテナのID、使用したDockerイメージ、コンテナ起動時にコンテナ内で実行するコマンド、コンテナを作成したタイミング、コンテナ状態（起動中、停止中など）、ポートフォワード設定、コンテナの名前、となっています。<br style="box-sizing: inherit;" />
+	COMMANDに書かれているように&rdquo;/hello&rdquo;というファイルで、上記の③の内容を出力するようになっています。<br style="box-sizing: inherit;" />
+	コンテナの名前は、指定しなければ今回のように自動で設定されます。（コンテナの名前の指定の仕方は後ほど出てきます。）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、このコンテナのステータスは「Exited」となっていて、停止している状態です。（起動中は「Up」になります。）<br style="box-sizing: inherit;" />
+	コンテナは、1プロセスは動いている必要があります。<br style="box-sizing: inherit;" />
+	今回のhello-worldイメージでは、メッセージを出力するだけのプロセスだったため、そのプロセスが終了したタイミングでコンテナは停止しています。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerコンテナ、イメージを削除する</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次に作成したDockerコンテナと取得したDockerイメージを削除してみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでhello-worldコンテナを削除することができます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker rm?&lt;コンテナ名&gt; （今回でいえば「distracted_swirles」）
+または
+# docker rm?&lt;CONTAINER ID&gt; （今回でいえば「c1b9013f9f66」）</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドを実行し、コンテナが削除されていることを確認しましょう。停止中のものをそのままにしておくと、ゴミデータが残ったままになったり、ディスク圧迫にもつながるので、不要になったものは削除を忘れないようにしましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker ps -a
+CONTAINER ID? ?IMAGE? ?COMMAND? ?CREATED? ?STATUS? ?PORTS? ?NAMES</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「docker ps」（「-a」を付けない）と実行すると、停止中のコンテナは表示されないので、注意してください。気づいたらたくさんの不要コンテナが溜まっていた、ということにもなりかねません。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、コンテナを削除しても、Dockerイメージまでは削除されません。Dockerイメージの削除は以下のコマンドで行えます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker rmi?&lt;Dockerイメージ名&gt; （今回でいえば「hello-world」）
+または
+# docker rmi?&lt;IMAGE ID&gt; （今回でいえば「f2a91732366c」）</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドを実行し、イメージが削除されていることを確認しましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker images
+REPOSITORY   TAG   IMAGE   ID   CREATED   SIZE
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	イメージについても、不要なイメージは削除しましょう。特に、JenkinsなどのCI(Continuous Integration) ツールを使用して、Dockerイメージの作成やコンテナ起動を自動で実行するような場合、気づかないうちに不要データが残り続けて、ディスクを圧迫することになるので注意しましょう。（Disk Fullを起こすと、Docker環境の復元も困難になる場合があるので、十分注意したほうが良いです。）</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Nginxイメージを使ってコンテナを動かしてみる</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次に、NginxのDockerイメージを使ってみましょう。<br style="box-sizing: inherit;" />
+	まずNginxのDockerイメージを取得します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker pull nginx
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	取得したNginxイメージを使用してコンテナを起動します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run -d --name nginx-container -p 8181:80 nginx
+</pre>
+<p class="left" style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	上記実行によりNginxコンテナが起動するので、8181ポートに外からアクセスできるように設定すれば(Firewallなど)、以下のURLでNginxにアクセスすることができます。<br style="box-sizing: inherit;" />
+	http://&lt;作成したインスタンスのIPアドレス&gt;:8181/</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="nginx" class="aligncenter wp-image-13868 size-large" height="252" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/02/nginx-680x252.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/02/nginx-680x252.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/02/nginx-440x163.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/02/nginx-768x285.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/02/nginx.jpg 796w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	実行コマンドのオプションについて説明します。</p>
+<table style="box-sizing: inherit; border-collapse: collapse; border-spacing: 0px; margin: 0px 0px 1.5em; width: 811.082px; border-style: solid; border-color: rgb(204, 204, 204); color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<tbody style="box-sizing: inherit;">
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 180px;">
+				-d</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 628.082px;">
+				コンテナをバックグラウンド実行します。このオプションを付けない場合、コンテナ起動時に実行されるコマンドを実行した状態になり、例えばそのコマンドのコンソール出力が表示された状態になります。</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 180px;">
+				&ndash;name</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 628.082px;">
+				コンテナ名を指定します。<br style="box-sizing: inherit;" />
+				（hello-worldの例では、指定しなかったので自動で名前がついていました。）</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 180px;">
+				-p</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 628.082px;">
+				ホストとコンテナ間のポートフォワード設定。<br style="box-sizing: inherit;" />
+				基本的には、「-p &lt;ホスト側のポート&gt;:&lt;コンテナ側のポート&gt;」で書きます。（ホスト側を省略すると自動で設定されます。）<br style="box-sizing: inherit;" />
+				コンテナは、Dockerにより作成されるネットワークに属するため、このオプションを使わないと、ホストのIPアドレスを用いて、コンテナで使用しているポートにはアクセスができません。</td>
+		</tr>
+	</tbody>
+</table>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、Nginxイメージの場合は、コンテナ起動時にnginxプロセスが実行されたままの状態になるため、コンテナも停止せずに起動状態となります。<br style="box-sizing: inherit;" />
+	docker ps コマンドで見てみると、STATUSが「Up」となっています。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker ps -a
+CONTAINER ID   IMAGE   COMMAND                  CREATED      STATUS         PORTS                  NAMES
+a61413193f44   nginx   &quot;nginx -g &#39;daemon ...&quot;   7 days ago   Up 8 seconds   0.0.0.0:8181-&gt;80/tcp   nginx-container
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナを停止するには、以下のコマンドを実行します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker stop?nginx-container
+nginx-container
+# docker ps -a
+CONTAINER ID   IMAGE   COMMAND                  CREATED      STATUS                     PORTS                  NAMES
+a61413193f44   nginx   &quot;nginx -g &#39;daemon ...&quot;   7 days ago   Exited (0) 3 seconds ago   0.0.0.0:8181-&gt;80/tcp   nginx-container
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	削除については、hello-worldの例と同様です。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerの設定の注意点</h2>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Proxy設定</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	忘れがちなこととして、Proxy配下でDockerを使用する場合は、設定が必要です。設定していないと、Docker HubからDockerイメージの取得ができないので注意しましょう。（Docker for Mac/Windowsでも設定する箇所があります。）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	具体的には以下で設定が可能です。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# mkdir -p /etc/systemd/system/docker.service.d
+# vi /etc/systemd/system/docker.service.d/http-proxy.conf
+
+[Service]
+Environment=&quot;HTTP_PROXY=http://&lt;プロキシサーバのIPアドレス&gt;:&lt;プロキシサーバのポート&gt;/ HTTPS_PROXY=http://&lt;プロキシサーバのIPアドレス&gt;:&lt;プロキシサーバのポート&gt;/&quot;
+
+#?systemctl daemon-reload
+# systemctl restart docker
+</pre>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まとめ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、<a href="https://cloud.sakura.ad.jp/?utm_source=knowledge13795&amp;utm_medium=cpc" rel="noopener noreferrer" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">さくらのクラウド</a>を利用して、Dockerのインストールとコンテナの起動について紹介しました。次回は、コンテナ内へのアクセスやファイルコピーなど、コンテナ操作についてさらに説明していく予定です。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	はじめに</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	第二回では、DockerのインストールとDocker Hubで公開されているNginxのDockerイメージを使ってコンテナ起動を行いました。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	しかし、実際には、Docker Hubで公開されているDockerイメージそのままではなく、そこに必要なミドルウェアやアプリをインストールして利用する場合が出てきます。第三回、第四回では、基本的なdockerコマンドの説明と自分でDockerイメージを作る手順などを示していきます。また、第五回、第六回では、複数コンテナを起動してコンテナ間通信をする内容を予定しています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<span style="box-sizing: inherit; font-size: 0.875rem;">今回の第三回では、主にCentOSのDockerイメージをもとに<a href="http://tomcat.apache.org/" rel="noopener" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">Tomcat</a>が動くコンテナを構築するなかで、各種dockerコマンドについて説明します。また、自分で構築したコンテナから、Dockerイメージを作成し、使用する例を示します。内容のイメージとしては、以下のようになります。赤枠部分が今回の内容で、それ以外の部分は前回（第二回）に説明した内容にあたります。</span></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="Docker入門_イメージ図1" class="aligncenter wp-image-14502 size-large" height="358" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_1-1-680x358.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_1-1-680x358.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_1-1-440x232.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_1-1-768x405.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_1-1.jpg 1891w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	各種dockerコマンドを使ってみよう</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	CentOSのDockerイメージを使用し、アプリケーションサーバの一つである<a href="http://tomcat.apache.org/" rel="noopener" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">Tomcat</a>のインストール、起動を行いながら、基本的なdockerコマンドについて説明します。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	CentOSコンテナの起動</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まずCentOSのDockerイメージを取得し、コンテナを起動します。docker runの「-v」オプションについては、この後説明するので、今はそのまま実行してください。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker pull centos:7
+# mkdir -p /root/tomcat-container/logs
+# docker run -it -d -p 18080:8080 -v /root/tomcat-container/logs:/share/logs --name tomcat centos:7
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	※「/root/tomcat-container/logs」は任意のディレクトリで結構です。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	CentOSコンテナの中でTomcatインストール</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	CentOSコンテナが起動できたので、その中にTomcatをインストールしてみましょう。今回使用しているCentOSのDockerイメージでは、インストール済みのコマンドは限られています。そのため、必要に応じてyumなどでインストールする必要があります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まず、Tomcatをホスト側にダウンロードします。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# wget http://www-eu.apache.org/dist/tomcat/tomcat-9/v9.0.6/bin/apache-tomcat-9.0.6.tar.gz
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでホスト側からコンテナ内にファイルをコピーします。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker cp apache-tomcat-9.0.6.tar.gz tomcat:/opt/
+(docker cp &lt;ホスト側のファイル&gt; &lt;コンテナ名&gt;:&lt;コンテナ内のコピー先ディレクトリ&gt;)
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	もちろんコンテナの中でダウンロードも可能です。今回は、ホスト側からコンテナへのファイルコピー方法を示すため、このような手順にしています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、コンテナからファイルを取得することも可能です。以下のようなコマンドになります。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker cp &lt;コンテナ名&gt;:&lt;コンテナ内のコピー元ファイル&gt; &lt;ホスト側のコピー先ディレクトリ&gt;
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次に以下のコマンドでコンテナにログインします。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker exec -it tomcat bash
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、コンテナ内でTomcatのインストールをしましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[コンテナ内]
+# yum install -y java
+# cd /opt/
+# tar zxf apache-tomcat-9.0.6.tar.gz
+# cd apache-tomcat-9.0.6
+# ./bin/startup.sh
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでTomcatが起動しました。物理マシン上にインストールする場合と基本同じです。ブラウザで以下にアクセスすれば、Tomcatの画面が開きます。docker runコマンドの「-p」オプションでホスト側の18080ポートをコンテナ内の8080にポートフォワードするようにしているので、18080ポートを使用することになります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	http://&lt;IPアドレス&gt;:18080/</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="Tomcat画面" class="aligncenter wp-image-14433 size-large" height="663" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/03/docker_tomcat-680x663.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/03/docker_tomcat-680x663.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/03/docker_tomcat-440x429.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/03/docker_tomcat-768x748.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/03/docker_tomcat.jpg 1090w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでTomcatのコンテナができました。自分でWebアプリケーションを作成していたら、Tomcat配下のwebappsディレクトリに配置すれば、コンテナ内で自分のアプリケーションを起動させることができます。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ホスト側とのディレクトリ共有</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ここで注意点があります。Tomcatのログはコンテナのディレクトリにあります。そのため、コンテナが停止してしまったら、ログを取得するために再度コンテナを起動させる必要があります。また、もしコンテナが削除されてしまった場合は、ログの取得すらできなくなってしまいます。実際に運用しているサービスでログが取得できないのは大きな問題ですよね。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それを解決する方法として、ホスト側とコンテナのディレクトリを共有させる方法があります。コンテナ起動コマンド(docker run)で出てきた「-v」オプションが、その設定になります。ポートフォワード設定の「-p」オプションと同様、コロンの左側(/root/tomcat-container/logs)がホスト側、右側(/share/logs)がコンテナ内のディレクトリを表していて、そのディレクトリが共有されるかたちとなります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	さきほど起動したコンテナでは、「-v」オプションを設定して起動しているので、実際に、ホストとコンテナでディレクトリ共有ができているか確認してみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	現状では、Tomcatログはデフォルトのディレクトリ（/opt/apache-tomcat-9.0.6/logs）に出力されているので、コンテナにログインして、ログ出力先を変えましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[コンテナ内]
+# cd /opt/apache-tomcat-9.0.6/
+# sed -i -e &quot;s/\${catalina.base}\/logs/\/share\/logs/g&quot; ./conf/logging.properties
+# ./bin/shutdown.sh
+# ./bin/startup.sh
+# ls -la /share/logs/
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ内で/share/logs/配下にログが出力されていることが確認できます。次にホスト側で確認します。新しいコンソールを開くか、コンテナからログアウト(exit)し、「-v」オプションで指定したホスト側のディレクトリ(/root/tomcat-container/logs/)を確認してみてください。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# ls -la /root/tomcat-container/logs/
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ内の「/share/logs/」と同様のファイルが存在するはずです。（タイミングによっては、タイムスタンプのずれがあるかもしれませんが。）これで、ホスト側とコンテナでディレクトリ共有できていることが確認できました。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、試しにコンテナを停止してみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker ps -a
+CONTAINER ID   IMAGE      COMMAND       CREATED          STATUS          PORTS                     NAMES
+4ba6f6f55040   centos:7   &quot;/bin/bash&quot;   16 minutes ago   Up 16 minutes   0.0.0.0:18080-&gt;8080/tcp   tomcat
+# docker stop tomcat
+tomcat
+# docker ps -a
+CONTAINER ID   IMAGE      COMMAND       CREATED          STATUS                        PORTS   NAMES
+4ba6f6f55040   centos:7   &quot;/bin/bash&quot;   17 minutes ago   Exited (137) 22 seconds ago           tomcat
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでコンテナが停止しました。先ほど確認したホスト側のディレクトリ(/root/tomcat-container/logs/)を確認してみるとログが残っているはずです。これでコンテナが停止しても、ホスト側でログを確認することができます。コンテナ削除も行って確認したいところですが、先にこのコンテナを使用してやりたいことがあるので、コンテナ削除については、そのあとに確認しましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	現状の状態を図に示すと以下のようになります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="Docker入門_イメージ図2" class="aligncenter wp-image-14503 size-large" height="386" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_2-1-680x386.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_2-1-680x386.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_2-1-440x250.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_2-1-768x436.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_2-1.jpg 1900w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、ログをホスト側に出力させておくために共有ディレクトリ設定を使用しましたが、他の目的で使用するケースもあります。ディレクトリに限らず、ファイル指定でも可能です。ホスト側とコンテナ内でディレクトリ共有する目的の例としては、以下のようなケースがあります。</p>
+<ol style="box-sizing: inherit; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit;">
+		設定ファイルをホスト側においておき、その設定ファイルをコンテナ内で使用する。</li>
+	<li style="box-sizing: inherit;">
+		ソースコードがあるディレクトリを共有させて、コンテナ内でビルドやユニットテストを実行できるようにする。</li>
+</ol>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナからDockerイメージを作成し、使ってみよう</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Tomcatが動いているコンテナができましたが、ここで作成したコンテナを削除してしまうと、もう一度同じコンテナを使いたいとなった場合に、再度同じ手順を踏む必要があります。また、同じものを増やしたい場合に、再度Tomcatインストールから行うのは手間ですよね。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回CentOSコンテナで設定したようなことは、Dockerイメージにすることが可能です。Dockerイメージにすることで、そのイメージを使ってコンテナ起動すれば、既に各種ミドルウェアなどがインストールされた状態のコンテナを起動することができます。Dockerイメージを作成する方法は、以下の方法があります。</p>
+<ol style="box-sizing: inherit; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit;">
+		Dockerfileを使用してDockerイメージを作成する</li>
+	<li style="box-sizing: inherit;">
+		コンテナからDockerイメージを作成する</li>
+</ol>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	1.の「Dockerfile」は、今回実施したインストールコマンドなどを書いたファイルであり、具体的には以下のような内容になります。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+FROM centos:7
+RUN yum install -y java
+CMD [&quot;/bin/bash&quot;]
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileについての説明は次回の予定ですが、上記のような形式で書かれたファイルをもとにDockerイメージを作成することができます。実行コマンドを書いて管理することで、手順がそのままコード化された状態となり、再現性も担保できるようになります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、2.に関しては、現状のコンテナ状態をDockerイメージにするコマンドがあります。ただ、このやり方だと、そのDockerイメージは何の操作をしてできたものなのかもわからない状態になってしまいます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そのため、Dockerイメージの作成は、基本的には 1.のDockerfileを使用したやり方がよいでしょう。Docker Hubで公開されているDockerイメージも、それぞれDockerfileが公開されていて、それを元に作成されたイメージです。2.のやり方は、暫定的にDockerイメージにしておきたい場合などに行うくらいが良いと思います。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileについての詳細な説明は次回行うので、今回はコンテナからDockerイメージを作成するコマンドの紹介をして、作成したイメージを使ってコンテナを起動してみます。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナからDockerイメージの作成</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、今回実施したTomcatインストール済みのコンテナをDockerイメージにしてみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まず、コンテナを停止します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker stop tomcat
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerイメージにする対象のコンテナ名を指定し、Dockerイメージを作成します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker commit tomcat tomcat-image
+(docker commit &lt;コンテナ名&gt; &lt;作成するDockerイメージ名&gt;)
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドで新しくDockerイメージができたことを確認します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker images
+REPOSITORY     TAG      IMAGE ID       CREATED          SIZE
+tomcat-image   latest   4f0aa49f1e67   48 seconds ago   466MB
+centos         7        2d194b392dd1   2 weeks ago      195MB
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「tomcat-image」というDockerイメージができていますね。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	作成したDockerイメージを使用してコンテナ起動</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、作成したDockerイメージを使用してコンテナを起動してみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# mkdir -p /root/tomcat-container/logs2
+# docker run -it -d -p 18082:8080 -v /root/tomcat-container/logs2:/share/logs --name tomcat2 tomcat-image
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	上記コマンドの一番後ろで、作成したDockerイメージの「tomcat-image」を指定しています。ホスト側のポートと、ホスト側の共有ディレクトリについては、最初に起動したコンテナとは被らないようにしましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ状態を確認してみます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker ps -a
+CONTAINER ID   IMAGE          COMMAND       CREATED             STATUS                            PORTS                     NAMES
+72472672e66b   tomcat-image   &quot;/bin/bash&quot;   5 seconds ago       Up 2 seconds                      0.0.0.0:18082-&gt;8080/tcp   tomcat2
+4ba6f6f55040   centos:7       &quot;/bin/bash&quot;   About an hour ago   Exited (137) About an hour ago                              tomcat
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	tomcat2という名前のコンテナが起動しています。また、IMAGEのところを見ると「centos:7」ではなく、「tomcat-image」になっていますね。では、実際にコンテナの中を確認し、Tomcatも起動してみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker exec -it tomcat2 bash
+[コンテナ内]
+# ls /opt
+apache-tomcat-9.0.6 apache-tomcat-9.0.6.tar.gz
+（Tomcatディレクトリが確かに存在しますね。）
+# cd /opt/apache-tomcat-9.0.6
+# ./bin/startup.sh
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ブラウザから以下にアクセスするとTomcat画面が見れるはずです。（新しく起動したコンテナのホスト側のポートは18082にしたので、注意してください。）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	http://&lt;IPアドレス&gt;:18082/</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	作成したTomcatのDockerイメージを使用すれば、簡単に環境を再現でき、またコンテナを増やすことも容易になります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、停止したコンテナは、以下のコマンドで再度起動することができます。18080ポートでサクセスすれば、最初に起動したコンテナ側に接続できます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker start tomcat
+# docker ps -a
+CONTAINER ID   IMAGE          COMMAND       CREATED          STATUS          PORTS                     NAMES
+72472672e66b   tomcat-image   &quot;/bin/bash&quot;   45 seconds ago   Up 45 seconds   0.0.0.0:18082-&gt;8080/tcp   tomcat2
+4ba6f6f55040   centos:7       &quot;/bin/bash&quot;   5 seconds ago    Up 5 seconds    0.0.0.0:18080-&gt;8080/tcp   tomcat
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	現状の状態を図に示すと以下のようになります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="Docker入門_イメージ図3" class="aligncenter wp-image-14504 size-large" height="374" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_3-1-680x374.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_3-1-680x374.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_3-1-440x242.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_3-1-768x422.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/03/docker_nyumon_3_3-1.jpg 1963w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ削除時のログ確認</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ削除時のログがどうなるか、まだ確認していなかったので、試してみましょう。最初に作成したtomcatコンテナを削除し、ホスト側のログ出力ディレクトリを確認します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+[ホスト]
+# docker stop tomcat
+# docker rm tomcat
+# ls -la /root/tomcat-container/logs/
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ログが残っていることが確認できるはずです。これで、コンテナが削除されても、ログは残っているので安心ですね。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	各種dockerコマンドのまとめ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回はdockerコマンドがいくつか登場したので、以下に整理しておきます。</p>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	Dockerイメージ取得、イメージ一覧確認</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker pull &lt;Dockerイメージ名&gt;
+# docker images
+</pre>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	コンテナ起動、コンテナ一覧確認</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run -it -d -p &lt;ホスト側ポート&gt;:&lt;コンテナ側ポート&gt; -v &lt;ホスト側ディレクトリ&gt;:&lt;コンテナ側ディレクトリ&gt; --name &lt;コンテナ名&gt; &lt;Dockerイメージ名&gt;
+# docker ps -a</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	※「-p」「-v」オプション以外にも多数のオプションがあります。</p>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	コンテナへのログイン</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker exec -it &lt;コンテナ名&gt; bash
+</pre>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	ファイルコピー</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+(ホスト&rarr;コンテナ内)
+# docker cp &lt;ホスト側のファイル&gt; &lt;コンテナ名&gt;:&lt;コンテナ内のコピー先ディレクトリ&gt;
+
+(コンテナ内&rarr;ホスト)
+# docker cp &lt;コンテナ名&gt;:&lt;コンテナ内のコピー元ファイル&gt; &lt;ホスト側のコピー先ディレクトリ&gt;
+</pre>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	コンテナからDockerイメージ作成</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker commit &lt;コンテナ名&gt; &lt;作成するDockerイメージ名&gt;
+</pre>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	コンテナ起動、停止</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker start &lt;コンテナ名&gt;
+# docker stop &lt;コンテナ名&gt;
+</pre>
+<h4 style="box-sizing: inherit; clear: both; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	コンテナ削除</h4>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker rm (-f) &lt;コンテナ名&gt;
+※「-f」オプションを付けると、コンテナ起動中でも強制的に削除します。
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	その他のコマンドについては、公式ページ「<a href="https://docs.docker.com/engine/reference/commandline/docker/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker Documentation &ndash; docker (base command)</a>」から確認できます。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まとめ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、基本的なdockerコマンドの説明と、コンテナを使ったDockerイメージの作成＆使用を説明しました。<br style="box-sizing: inherit;" />
+	次回は、今回も少し触れましたが、Dockerfileを使ったDockerイメージ作成について説明する予定です。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	はじめに</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	第三回では、各種Dockerコマンドの説明と、コンテナ内でTomcatインストールを行い、そのコンテナをDockerイメージにしました。<br style="box-sizing: inherit;" />
+	第四回では、Dockerfileを使ってDockerイメージを作成してみます。また、Dockerfileを使用することの利点について説明します。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileを使ってDockerイメージを作成してみよう</h2>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileとは</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	前回（第三回）でも少し触れましたが、公開されているDockerイメージをそのまま使うのではなく、必要なパッケージやアプリ、各種設定を含んだDockerイメージを自分で作成して使用するケースが出てきます。その場合、Dockerfileを作成し、それを使用して必要なDockerイメージを作成することができます。Dockerfileには、ベースとするDockerイメージに対して実行する内容を記述します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="" class="aligncenter wp-image-15266 size-large" height="369" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/04/BuildDockerImageWithDockerfile-680x369.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/04/BuildDockerImageWithDockerfile-680x369.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/04/BuildDockerImageWithDockerfile-440x239.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/04/BuildDockerImageWithDockerfile-768x417.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/04/BuildDockerImageWithDockerfile.jpg 1786w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まずは、実際にDockerfileを書いて、Dockerイメージを作成してみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	前回、CentOSコンテナ起動後に、コンテナにログインしてTomcatインストールを行い、そのコンテナからDockerイメージを作成しました。今回は、それをDockerfileで記述して、TomcatのDockerイメージを作成します。また、Dockerイメージを作成する際は、基本的にはDockerfileを使用することをお薦めします。この理由については、具体例のあとに説明します。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileの作成</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、TomcatのDockerイメージを作成するためのDockerfileを作成します。前回実施したTomcatのインストールをDockerfileで記述すると以下のようになります。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+FROM centos:7               # ①
+RUN yum install -y java     # ②
+ADD files/apache-tomcat-9.0.6.tar.gz /opt/  # ③
+CMD [ &quot;/opt/apache-tomcat-9.0.6/bin/catalina.sh&quot;, &quot;run&quot; ]  # ④
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	①の<a href="http://docs.docker.jp/engine/reference/builder.html#from" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">FROM</a>は、ベースとするDockerイメージを指定しています。今回は、centos:7のDockerイメージをもとに②以降を行います。また、事前にcentos:7のDockerイメージを取得（docker pull）していなくても、ローカルにない場合は、Dockerイメージ作成のコマンド実行時に自動で取得してきます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	②の<a href="http://docs.docker.jp/engine/reference/builder.html#run" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">RUN</a>は、OSのコマンドを実行する際に使用します。ここでは、Javaのインストールを実行しています。「-y」オプションを付けて、インストールするかどうか聞かれないようにしておきましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	③の<a href="http://docs.docker.jp/engine/reference/builder.html#add" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">ADD</a>は、tar.gzファイルのコンテナへのコピーと、tarの展開を行います。「ADD &lt;コピー元&gt; &lt;Dockerイメージ内のコピー・展開先&gt;」の書き方です。今回の例の場合は、Dockerfileと同階層にfilesディレクトリを作成し、その中にtomcatの媒体を配置しておいてください。また、ADDコマンドと似たコマンドとして、<a href="http://docs.docker.jp/engine/reference/builder.html#copy" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">COPY</a>コマンドがあります。本連載では詳細は省略しますが、COPYコマンドはtarの展開はおこなわず、コピー処理のみおこないます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	④の<a href="http://docs.docker.jp/engine/reference/builder.html#cmd" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">CMD</a>は、コンテナ起動時に実行するコマンドを記述します。CMDコマンドと似たコマンドとして、<a href="http://docs.docker.jp/engine/reference/builder.html#entrypoint" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">ENTRYPOINT</a>コマンドがあります。本連載では詳細は省略しますが、気になる方は「<a href="http://docs.docker.jp/engine/reference/builder.html#cmd-entrypoint" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">CMD と ENTRYPOINT がどのように作用するか学ぶ</a>」を参考にしてください。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、上記だけでなく、Dockerfileの命令コマンドは他にも多数ありますので、「<a href="http://docs.docker.jp/engine/reference/builder.html" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Dockerfile リファレンス</a>」などを参考にしてください。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileを使用して、Dockerイメージを作成</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、作成したDockerfileを使ってDockerイメージを作成します。Dockerfileのあるディレクトリに移動して、Dockerビルド（Dockerイメージを作成するコマンド）を実行します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# cd &lt;Dockerfileが存在するディレクトリ&gt;
+# docker build -t tomcat:1 .
+　(docker build -t &lt;Dockerイメージ名&gt; &lt;Dockerfileが存在するディレクトリ&gt;)
+# docker images
+REPOSITORY   TAG   IMAGE ID       CREATED         SIZE
+tomcat       1     10af894cf09a   1 minutes ago   456MB
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでTomcatのDockerイメージが作成できました。それでは、このDockerイメージを使用して、コンテナを起動します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run -it -d --name tomcat-1 -p 8081:8080 tomcat:1
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これで、「http://&lt;IPアドレス&gt;:8081/」で接続できるはずです。また、以下のコマンドを実行することで、DockerfileのCMDで実行したコンソールログが確認できます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker logs -f tomcat-1
+</pre>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileを書く際のポイントや嵌りどころ、注意点について</h2>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileの各コマンドは、毎回コンテナを起動して実行している</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileに書かれたコマンドは、毎回、中間的なDockerコンテナとして起動し、各コマンドを実行して各段階でDockerイメージを作成する、というのを繰り返します。この各段階のDockerイメージはレイヤーと呼ばれます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そのため、一つ前のコマンド実行状態になっているわけではありません。例えば、以下のような記述があったとしましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+RUN cd /tmp           # ⑤
+RUN touch test.txt    # ⑥
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	test.txtはどこに作成されるでしょうか。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それは、「/tmp」配下ではなく「/」配下に作成されます。明示的に指定しなければ、centos:7のDockerイメージの場合は、命令実行時の作業ディレクトリは「/」となっていて、Dockerfileの各種コマンドは「/」配下で実行されます。つまり、①の処理は中間的なDockerコンテナ上で「cd /tmp」は実行されますが、次の②の処理の際には新しく起動したコンテナで実行され、「/」配下で実行されます。もし、ディレクトリ移動してから実行したい場合などは、シェルの実行と同じように、「&amp;&amp;」などで連結して実行させればよいです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、実行ユーザや命令実行時の作業ディレクトリを変更したい場合には、Dockerfileで「<a href="http://docs.docker.jp/engine/reference/builder.html#user" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">USER</a>」、「<a href="http://docs.docker.jp/engine/reference/builder.html#workdir" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">WORKDIR</a>」を使用することで可能となります。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	キャッシュを意識する</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerビルドをする際、Dockerfileですでに実行済みのコマンドは、キャッシュが使用されます。そのため、あまり変わらない部分については、Dockerfileの最初のほうに書いておくことで、Dockerビルドの時間が短縮できます。ここで言う「あまり変わらない部分」というのは、例えば基本必要となるパッケージのインストールなどです。ADDやCOPYコマンドでビルド媒体などをコンテナ内にコピーする際、コピー元のファイルに変更があった場合は、キャッシュは使用されず、新しい媒体がコンテナ内にコピーされます。それ以降は、キャッシュは使用されずに、再度一つ一つDockerfileのコマンドが実行されます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	実際に試してみましょう。以下のように「Dockerfile_2」を作成してください。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+FROM centos:7
+RUN yum install -y java
+RUN touch /tmp/test.txt     # 変更箇所
+ADD files/apache-tomcat-9.0.6.tar.gz /opt/
+CMD [&quot;/opt/apache-tomcat-9.0.6/bin/catalina.sh&quot;, &quot;run&quot;]
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「Dockerfile_2」を使用してDockerビルドを行ってみます。「-f」オプションで、使用するDockerfileを指定することができます。（「-f」オプションを使用しない場合は、デフォルトで「Dockerfile」が使用されます。）</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker build -t tomcat:2 -f Dockerfile_2 .
+Sending build context to Docker daemon 9.499MB
+Step 1/5 : FROM centos:7
+---&gt; 2d194b392dd1
+Step 2/5 : RUN yum install -y java
+---&gt; Using cache　　　・・・★
+---&gt; db67ba97aaff
+Step 3/5 : RUN touch /tmp/test.txt
+---&gt; Running in dff4c625f388
+Removing intermediate container dff4c625f388
+---&gt; e76913cfa2e2
+Step 4/5 : ADD files/apache-tomcat-9.0.6.tar.gz /opt/
+---&gt; 63f1c3a602d2
+Step 5/5 : CMD [ &quot;/opt/apache-tomcat-9.0.6/bin/catalina.sh&quot;, &quot;run&quot; ]
+---&gt; Running in 2b9399b835a6
+Removing intermediate container 2b9399b835a6
+---&gt; 566185029ac1
+Successfully built 566185029ac1
+Successfully tagged tomcat:2
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「RUN yum install -y java」の部分までは、「Using cache（★の部分）」となり、キャッシュが使用されていることがわかります。最初に実行したときのJavaのインストール処理は表示されませんでしたね。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このように、変更がない部分は、以前作成されたレイヤー（中間的なDockerイメージ）が使用されるため、Dockerビルドの処理時間が短くなります。そのため、コマンドの実行順序を意識してDockerfileを書くとよいです。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	なるべくまとめて実行する</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileの各コマンドごとにレイヤーが作成されるので、その分Dockerイメージのサイズが大きくなってしまいます。そのため、なるべく1コマンドで実行できるものは、まとめて実行することをお薦めします。また、作成できるレイヤーには上限（128レイヤー）があるため、その意味でもなるべくまとめて実行したほうがよいですね。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	例えば、yumインストールについても、一つ一つを個別のyumコマンドで実行するのではなく、一度のyumコマンドで複数インストールするとよいです。あとは、キャッシュとの兼ね合いから、どこまでまとめて実行するかを考えていくとよいと思います。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileを使うことの利点</h2>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Infrastructure as Code (IaC)、CI/CD</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileを作成することで、自分で好きなようにDockerイメージを作成することができるようになりました。では、このDockerfileを書くことでどのような利点があるでしょうか。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それは、OS設定などのインフラ構築部分も含めコード化できる、ということです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これにより、同じ環境を簡単にミスなく作ることができ、またインフラ構築処理も構成管理することが可能になります。構成管理ツール（GitやSVNなど）でDockerfileを管理し、CIツール（<a href="https://jenkins.io/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Jenkins</a>など）を使えば、アプリのビルドからDockerビルド（Dockerイメージの作成）、コンテナのデプロイまでを自動化することができます。さらにデプロイした環境に対して自動試験（<a href="https://www.seleniumhq.org/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Selenium</a>など）を連携させるのもよいでしょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そうすれば、ソースコードや環境構築部分で変更が入った際、簡単に本番に近い状態でデプロイ＆試験もでき、開発のサイクルを向上させることができます。本番に近い状態で常に試験を回せて成功していれば、リリース直前で問題が発生することも減り、開発者側としても安心して開発を進めることもできると思います。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このような考え方は「Infrastructure as Code (IaC)」と呼びます。上記に書いたように、ソースコード開発のプラクティスをインフラ面にも適用しています。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerイメージの管理</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerfileだけでなく、Dockerイメージについても管理することができます。方法としては、有償の<a href="https://docs.docker.com/ee/dtr/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker Trusted Registry</a>を使用するか、自分でプライベートな<a href="https://hub.docker.com/_/registry/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker Registry</a>を構築するやり方があります。また、公開しても問題ないものでしたら、Docker Hubで公開することも可能です。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker RegistryでDockerイメージを管理しておけば、他の人も作成済みのDockerイメージを取得可能になります。例えば、開発環境用（特定のPythonバージョンが入った環境など）としてDockerイメージを作成した場合、それをDocker Registryで管理しておけば、ほかの開発者も簡単に同じ開発環境を取得して開発することができます。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まとめ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、Dockerfileを使用してDockerイメージを作成する方法とDockerfileを使う良さについて説明しました。これで、必要なDockerイメージを自分で作成することができます。<br style="box-sizing: inherit;" />
+	次回は、複数のコンテナ間通信などについて説明する予定です。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	はじめに</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	第四回では、Dockerfileについて説明し、自分でDockerイメージを作成する方法を説明しました。また、これまでの説明では一つのコンテナを動かして説明してきましたが、一つのコンテナでは一つの機能（アプリケーション）を動かす構成にする場合が多いため、コンテナ間の連携が必要になります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そこで第五回は、複数のコンテナを起動させたときのコンテナ間通信について説明します。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ間通信</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ間通信をする方法は、以下の二つがあります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	①Dockerネットワークを作成してコンテナ名で接続できるようにする<br style="box-sizing: inherit;" />
+	②「--link」オプションを使用する</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	第一回でWordPressコンテナを起動した際は、<a href="https://hub.docker.com/_/wordpress/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">公開されているWordPressのDockerイメージの使用手順</a>に沿って、②の「--link」オプションを使用して、コンテナ間通信を実現していました。しかし、このオプションはレガシー機能であり、将来的に削除される可能性があります。そのため今回の記事では、推奨されている①の方法をメインに説明します。「--link」オプションについても、まだ使用している手順が多々ありますので、こちらについても簡単にですが説明しておきます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、第一回でも利用したWordPressのDockerイメージを例に、コンテナ間通信について説明します。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerネットワークを作成してコンテナ間通信</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まず、Dockerネットワークを作成してコンテナ間通信する方法を説明します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	WordPressのDockerイメージでは、WordPressのコンテナとMySQLのコンテナを別々に起動し、MySQLのコンテナにデータを持たせています。そのため、WordPressコンテナからMySQLコンテナに接続できるようにする必要があります。イメージとしては、以下の図のようになります。図の中の括弧内は、この後の説明にでてくる「コンテナ名」を表しています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="wordpress-mysql-connection" class="aligncenter wp-image-16478 size-large" height="364" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/06/wordpress-mysql-connection-680x364.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/06/wordpress-mysql-connection-680x364.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/06/wordpress-mysql-connection-440x235.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/06/wordpress-mysql-connection-768x411.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/06/wordpress-mysql-connection.jpg 1398w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerネットワークを作成する</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まず、Dockerネットワーク（bridgeタイプ）を作成します。Dockerネットワークの種類はいくつかありますが、その説明については、本連載では扱わないため、興味がある方は「<a href="http://docs.docker.jp/engine/userguide/networking/dockernetworks.html" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker コンテナ・ネットワークの理解</a>」を参照ください。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドを実行し、「wordpress-network」というDockerネットワークを作成します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker network create wordpress-network
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドを実行することで、「wordpress-network」というネットワークが作成されていることが確認できます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker network ls
+NETWORK ID          NAME                DRIVER              SCOPE
+aa8e930020fe        bridge              bridge              local
+cd9e589bc655        host                host                local
+537eb04a7697        none                null                local
+0a67e4a78dd6        wordpress-network   bridge              local</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、Dockerインストール時には、デフォルトで「bridge」という名前のDockerネットワークも作成されていますが、今回新規で作成した理由を説明しておきます。デフォルトで存在するbridgeという名前のネットワークでは、DNS設定がされていないため名前解決ができません。そのため、コンテナ名を使用したコンテナ間通信ができず、--linkオプションを使用する方法か、コンテナ起動時に自動で割り当てられるプライベートIPアドレスを用いる方法でしか通信できません。それに対し、新規でDockerネットワークを作成すると、DNS設定がされるため名前解決ができ、コンテナ名を使用してコンテナ間で通信ができます。より詳細について知りたい方は、「<a href="http://docs.docker.jp/engine/userguide/networking/dockernetworks.html" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker コンテナ・ネットワークの理解</a>」を参照ください。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでDockerネットワークの詳細を確認することができます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker network inspect wordpress-network
+[
+    {
+        &quot;Name&quot;: &quot;wordpress-network&quot;,
+        &quot;Id&quot;: &quot;0a67e4a78dd60a1e355b35e61feeeb56ff86a99f9fba3a966e01174103f1db0e&quot;,
+        &quot;Created&quot;: &quot;2018-05-27T17:36:45.862146941+09:00&quot;,
+        &quot;Scope&quot;: &quot;local&quot;,
+        &quot;Driver&quot;: &quot;bridge&quot;,
+        &quot;EnableIPv6&quot;: false,
+        &quot;IPAM&quot;: {
+            &quot;Driver&quot;: &quot;default&quot;,
+            &quot;Options&quot;: {},
+            &quot;Config&quot;: [
+                {
+                    &quot;Subnet&quot;: &quot;172.18.0.0/16&quot;,
+                    &quot;Gateway&quot;: &quot;172.18.0.1&quot;
+                }
+            ]
+        },
+        &quot;Internal&quot;: false,
+        &quot;Attachable&quot;: false,
+        &quot;Ingress&quot;: false,
+        &quot;ConfigFrom&quot;: {
+            &quot;Network&quot;: &quot;&quot;
+        },
+        &quot;ConfigOnly&quot;: false,
+        &quot;Containers&quot;: {},
+        &quot;Options&quot;: {},
+        &quot;Labels&quot;: {}
+    }
+]</pre>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ネットワークを指定してコンテナを起動する</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次に、上記で作成したDockerネットワークを使用して、MySQLコンテナとWordPressコンテナを起動します。Dockerネットワークは、「&ndash;network &lt;ネットワーク名&gt;」で指定することができます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そして、ここでポイントとなるのが、MySQLコンテナのコンテナ名です。MySQLのコンテナ名は「mysql」としてください。理由は、WordPressのDockerイメージでは、MySQLへの接続先の指定として、「mysql」というホスト名を指定しているためです。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run --name mysql --network wordpress-network -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:5.7
+# docker run --name wordpress --network wordpress-network -e WORDPRESS_DB_PASSWORD=my-secret-pw -p 8080:80 -d wordpress
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このように起動することで、WordPressコンテナ（wordpress）からMySQLコンテナ（mysql）に向けて通信が可能な状態となります。<br style="box-sizing: inherit;" />
+	（http://&lt;ホストマシンのIPアドレス&gt;:8080/でブラウザからアクセスできます）</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ポート指定の注意点</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	注意点として、WordPressコンテナからアクセスするMySQLのポート番号は、コンテナの内部で使用しているポートを指定してください。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	例えば、MySQLのポートに対して、ホスト側からも接続できるようにポートフォワード設定をしてコンテナを起動していたとします。（ホスト側：13306、コンテナ内：3306）</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run --name mysql --network wordpress-network <strong style="box-sizing: inherit;">-p 13306:3306</strong> -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:5.7
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	この場合でも、wordpress-networkを経由して「コンテナ間通信」でmysqlにアクセスする場合は、3306ポートを使用することで接続できます。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「--link」オプションを使用したコンテナ間通信</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「--link」オプションを使用する場合について説明します。ただし、前述の「コンテナ間通信」でも書きましたが、このオプションはレガシー機能であり、将来的に削除される可能性があります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「--link」オプションを使用する場合は、以下のように使用します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:5.7
+# docker run --name some-wordpress -e WORDPRESS_DB_PASSWORD=my-secret-pw <strong style="box-sizing: inherit;">--link some-mysql:mysql</strong> -d -p 8080:80 wordpress
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「--link」オプションで、接続先のコンテナ名（some-mysql）と、WordPressコンテナ内で使用しているMySQLのホスト名（mysql）を指定します。これにより、コンテナ間で接続が可能となります。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Nginx、Tomcatコンテナでのコンテナ間通信</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	上記のWordPressの例では、既存の<a href="https://hub.docker.com/_/wordpress/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">WordPressのDockerイメージ</a>を使用していました。自分で作成したDockerイメージを用いてコンテナ間で通信するためには、定義ファイルなどに接続先としてコンテナ名を指定しておくことが必要です。その例として、第四回で作成した<a href="http://tomcat.apache.org/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Tomcat</a>イメージを利用し、追加でコンテナ間通信確認用の<a href="https://www.nginx.com/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Nginx</a>イメージを作成して、コンテナ間通信を行ってみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Tomcatイメージは、<a href="https://knowledge.sakura.ad.jp/15253/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">第四回</a>に作成したものをそのまま利用します。Nginxについては、以下のようなファイルを準備し、今回のコンテナ間通信確認用のNginxイメージを作成しましょう。イメージとしては以下の図のようになります。図の中の括弧内は、この後の説明にでてくる「コンテナ名」を表しています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<img alt="nginx-tomcat-connection" class="aligncenter wp-image-16304 size-large" height="407" sizes="(max-width: 680px) 100vw, 680px" src="https://knowledge.sakura.ad.jp/images/2018/05/nginx-tomcat-connection-680x407.jpg" srcset="https://knowledge.sakura.ad.jp/images/2018/05/nginx-tomcat-connection-680x407.jpg 680w, https://knowledge.sakura.ad.jp/images/2018/05/nginx-tomcat-connection-440x263.jpg 440w, https://knowledge.sakura.ad.jp/images/2018/05/nginx-tomcat-connection-768x460.jpg 768w, https://knowledge.sakura.ad.jp/images/2018/05/nginx-tomcat-connection.jpg 1398w" style="box-sizing: inherit; border: 0px; height: auto; max-width: 100%; clear: both; display: block; margin: 12px auto 24px;" width="680" /></p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	各種ファイルの準備</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まず、以下のようにファイルを準備してください。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+${SOME_DIR}
+  /nginx
+    Dockerfile  ・・・①
+    /files
+      tomcat.conf  ・・・②
+  /tomcat
+    Dockerfile  ・・・③
+
+※${SOME_DIR}は任意のディレクトリ</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	①のDockerfileは以下になります。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+FROM nginx:latest
+
+RUN rm -f /etc/nginx/conf.d/default.conf
+COPY ./files/tomcat.conf /etc/nginx/conf.d/
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Nginxのtomcat.confは以下になります。Tomcatの接続先として「tomcat-1」を使用するため、Tomcatコンテナを起動する際にはコンテナ名を「tomcat-1」とします。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+server {
+    location /tomcat/ {
+        proxy_pass    http://<strong style="box-sizing: inherit;">tomcat-1</strong>:8080/;
+    }
+}
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	③のDockerfileは、<a href="https://knowledge.sakura.ad.jp/15253/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">第四回</a>の「Dockerfileの作成」部分を参照してください。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Nginxイメージ、Tomcatイメージの作成</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	NginxのDockerイメージを作成します。（TomcatのDockerイメージについて、第四回で作成済みの場合は実行不要です。）</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# cd ${SOME_DIR}/nginx
+# docker build -t nginx-tomcat:1 .
+# cd ${SOME_DIR}/tomcat
+# docker build -t tomcat:1 .
+</pre>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerネットワーク作成、コンテナ起動</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerネットワークを作成し、TomcatとNginxコンテナを起動します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker network create tomcat-network
+# docker run --name tomcat-1 --network tomcat-network -d tomcat:1
+# docker run --name nginx-tomcat-1 --network tomcat-network -p 10080:80 -d nginx-tomcat:1
+# docker ps -a
+CONTAINER ID        IMAGE               COMMAND                  CREATED             STATUS              PORTS                   NAMES
+657ab3ee8737        nginx-tomcat:1      &quot;nginx -g &#39;daemon of&hellip;&quot;   11 seconds ago      Up 10 seconds       0.0.0.0:10080-&gt;80/tcp   nginx-tomcat-1
+24f6ae102be7        tomcat:1            &quot;/opt/apache-tomcat-&hellip;&quot;   26 seconds ago      Up 25 seconds                               tomcat-1
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナの起動ができたら、以下のURLにブラウザでアクセスしてみましょう。Nginx経由でTomcatの画面を見ることができます。<br style="box-sizing: inherit;" />
+	http://&lt;ホストのIPアドレス&gt;:10080/tomcat/</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	複数ホストでのコンテナ間通信</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回説明したコンテナ間通信は、１ホスト上でコンテナを動かす場合についてです。複数ホストでコンテナを起動して、コンテナ間通信するには、今回説明したことの他にも必要な設定があります。そこで活躍するのが、<a href="https://kubernetes.io/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Kubernetes</a>や<a href="https://docs.docker.com/engine/swarm/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;">Docker Swarm</a>などのコンテナオーケストレーションツールになります（今はKubernetesがデファクトスタンダードとなっています）。本連載では扱いませんが、コンテナオーケストレーションツールを使用することで、複数ホストでのコンテナ間通信の設定を自動化してくれます。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まとめ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、コンテナ間通信の方法を説明しました。これにより、Dockerコンテナの利用の幅も広がると思います。ぜひ、いろいろと試していただければと思います。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	はじめに</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これまでの連載で、各種オプションを使っての起動やDockerネットワーク、複数コンテナの起動、などを説明してきました。ただ、扱うコンテナ数が増えたり、いろいろなオプションを使って起動するものが増えたりすると、その管理が大変になってきます。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そこで本連載の最後となる第六回では、その管理を簡単にする<strong style="box-sizing: inherit;">Docker Compose</strong>について説明します。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeとは</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<a href="https://docs.docker.com/compose/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">Docker Compose</a>は、複数のコンテナで構成されるアプリケーションについて、Dockerイメージのビルドや各コンテナの起動・停止などをより簡単に行えるようにするツールです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これまでの連載の中でも、複数のコンテナを起動させる場面がありました。その際、各コンテナを起動するために、それぞれ起動コマンドを実行する必要がありました。また、コンテナを起動する際に、いろいろなオプションを利用していました。コマンドや手順が複雑になると、他の環境で使う／使ってもらう場合に、ミスが発生しやすくなります。他の環境でも同じ構成（同じDockerイメージ）で動かせるというDockerのメリットを生かすには、起動手順なども簡単であってほしいですよね。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そこで活躍するのが、Docker Composeです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeでは、Dockerビルドやコンテナ起動のオプションなどを含め、複数のコンテナの定義をymlファイルに書き、それを利用してDockerビルドやコンテナ起動をすることができます。一つの簡単なコマンドで複数のコンテナを管理できるようになります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	本記事でDocker Composeの使い方も知ってもらい、よりDockerを使いこなしてもらいたいと思います。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeのインストール</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、Docker Composeをインストールしてみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeをインストールしても、Docker自体はインストールされませんので、事前にDockerのインストールは済ませておいてください。（<a href="https://knowledge.sakura.ad.jp/13795/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">第二回</a>参照）</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Dockerがインストールされている環境で以下を実行します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# curl -L https://github.com/docker/compose/releases/download/1.21.2/docker-compose-$(uname -s)-$(uname -m) -o /usr/local/bin/docker-compose
+# chmod +x /usr/local/bin/docker-compose
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	実はこれだけで完了です。以下のコマンドを実行し、Docker Composeが使用できるか確認してみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose --version
+docker-compose version 1.21.2, build 1719ceb
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeのバージョン情報が表示されれば問題ありません。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeを使ってみよう</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは実際にDocker Composeを使用してみましょう。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	Docker Composeを使用する際、「docker-compose.yml」というファイルが必要となります。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	このファイルには、</p>
+<ul style="box-sizing: inherit; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px;">
+	<li style="box-sizing: inherit;">
+		Dockerイメージをビルドするための情報（使用するDockerfile、イメージ名など）</li>
+	<li style="box-sizing: inherit;">
+		コンテナ起動するための情報（ホストとの共有ディレクトリ設定やポートフォワードなどの起動オプションなど）</li>
+	<li style="box-sizing: inherit;">
+		使用するDockerネットワーク</li>
+</ul>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	などを定義します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	WordPressをコンテナ起動する場合を例にdocker-compose.ymlについてみていきましょう。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	docker-compose.ymlについて（既存のDockerイメージを使用する場合）</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	WordPressの構成については、<a href="https://knowledge.sakura.ad.jp/16082/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">第五回</a>で紹介したように、WordPressコンテナとMySQLコンテナで構成されています。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	その構成のコンテナを起動するためのdocker-compose.ymlが以下になります。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+version: &#39;3&#39;
+services:
+
+  wordpress:
+    image: wordpress
+    container_name: some-wordpress
+    restart: always
+    ports:
+      - 8080:80
+    environment:
+      WORDPRESS_DB_PASSWORD: my-secret-pw
+
+  mysql:
+    image: mysql:5.7
+    container_name: some-mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: my-secret-pw「
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「services」の下に「wordpress:」と「mysql:」とありますが、これが起動するコンテナに相当すると考えてください。コンテナ起動するコマンドと比較してみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker run --name some-mysql -e MYSQL_ROOT_PASSWORD=my-secret-pw -d mysql:5.7
+# docker run --name some-wordpress -e WORDPRESS_DB_PASSWORD=my-secret-pw --link some-mysql:mysql -d -p 8080:80 wordpress
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コマンドのオプションとdocker-compose.ymlを比較すると以下のようになります。</p>
+<table style="box-sizing: inherit; border-collapse: collapse; border-spacing: 0px; margin: 0px 0px 1.5em; width: 746px; border-style: solid; border-color: rgb(204, 204, 204); color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif; font-size: 16px; height: 233px;">
+	<tbody style="box-sizing: inherit;">
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 243px;">
+				設定内容</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 239.5px;">
+				docker run コマンド</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 259.5px;">
+				docker-compose.yml</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 243px;">
+				コンテナ名</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 239.5px;">
+				--name</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 259.5px;">
+				container_name</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 243px;">
+				環境変数</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 239.5px;">
+				-e</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 259.5px;">
+				environment</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 243px;">
+				ポートフォワード</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 239.5px;">
+				-p</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 259.5px;">
+				ports</td>
+		</tr>
+		<tr style="box-sizing: inherit;">
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 243px;">
+				使用するDockerイメージ</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 239.5px;">
+				コマンドの最後</td>
+			<td style="box-sizing: inherit; padding: 5px 10px; border-style: solid; border-color: rgb(204, 204, 204); width: 259.5px;">
+				image</td>
+		</tr>
+	</tbody>
+</table>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	ここで、wordpressコンテナのdocker runコマンドにある「--link」オプションは、docker-compose.ymlには出てきていませんね。docker-compose.ymlを使用すると、自動でDockerネットワークを作成するため、service名(mysql、wordpress)を使って自動で名前解決ができるようになっています。そのため、--linkオプションについては、docker-compose.ymlでは指定する必要はありません。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	上記以外にも設定可能な項目は多数ありますので、「<a href="https://docs.docker.com/compose/compose-file/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">Compose file version 3 reference</a>」を参照ください。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、このdocker-compose.ymlを使用して、コンテナを起動してみましょう。コンテナの起動には以下のコマンドを実行してください。「-d」オプションはバックグラウンド起動のオプションです。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# cd &lt;docker-compose.ymlが置かれているディレクトリ&gt;
+# docker-compose up -d
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これだけでコンテナの起動ができます。docker runのときのように、オプションをいろいろと書かなくてもよいので、とても楽ですね。起動状態を以下のコマンドで確認してみましょう。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose ps
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	「State」が「Up」になっていれば、コンテナ起動が完了しています。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	docker-compose.ymlについて（自分でDockerイメージを作成する場合）</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	上記の例は、公開されているDockerイメージを使用する場合の説明でした。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	<a href="https://knowledge.sakura.ad.jp/15253/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">第四回</a>でTomcatのDockerイメージを自分で作成しましたが、その場合のdocker-compose.ymlの設定、コマンドについて説明します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のようにファイルを作成、配置します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+&lt;任意のディレクトリ&gt;
+　/tomcat-sample
+　　docker-compose.yml
+　　/tomcat
+　　　Dockerfile
+　　　/files
+　　　　apache-tomcat-9.0.6.tar.gz
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	tomcatディレクトリ配下は、<a href="https://knowledge.sakura.ad.jp/15253/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">第四回</a>で作成したものと同じものを配置してください。<br style="box-sizing: inherit;" />
+	docker-compose.ymlについては、以下のように作成します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+version: &#39;3&#39;
+services:
+  tomcat:
+    build: ./tomcat
+    image: tomcat-image
+    container_name: tomcat1
+    ports:
+      - 8081:8080
+    volumes:
+      - ./tomcat/share/logs:/share/logs
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	既存のイメージを使う場合との差分は、「build:」の部分です。「build:」でDockerfileの存在するディレクトリを指定します。また、ホストとの共有ディレクトリ設定は「volumes:」で設定可能です。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	それでは、Dockerイメージのビルドから行いましょう。以下のコマンドでDockerイメージの作成ができます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose build
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	イメージが作成できたか確認します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker images
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	次にコンテナを起動します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose up -d
+# docker-compose ps
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これでdocker-composeを使って、Dockerイメージのビルドからコンテナ起動までができました。</p>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	その他Docker Composeコマンドについて</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	コンテナ起動までできましたので、停止、削除のやり方についても説明します。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドで停止します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose stop
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	以下のコマンドでコンテナを削除します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose rm
+
+(yes/noを聞かれずに削除する場合)
+# docker-compose rm -f
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	また、停止、削除、ネットワーク削除を全て実行する場合は、以下のコマンドで実行できます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose down
+</pre>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	イメージも合わせて削除する場合は、以下のようなオプションを付けて実行します。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose down --rmi all</pre>
+<h3 style="box-sizing: inherit; clear: both; border-left: 3px solid rgb(251, 147, 149); padding-left: 0.5em; margin: 0.5em 0px; color: rgb(64, 64, 64); font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	プロキシ配下の環境でDockerイメージを作成する場合</h3>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	プロキシ配下でDockerイメージのビルド（docker-compose build）を行う場合、yumなどを実行するには、プロキシ設定をする必要があります。その場合は、以下のようなオプションを付けて実行することで、Dockerイメージのビルドの際に環境変数でプロキシ情報を渡して実行することができます。</p>
+<pre class="code" style="box-sizing: inherit; overflow: scroll; font-family: &quot;Courier 10 Pitch&quot;, Courier, monospace; font-size: 16px; background: rgb(238, 238, 238); line-height: 1.6; margin-bottom: 1.6em; max-width: 100%; padding: 1.6em; overflow-wrap: normal; color: rgb(64, 64, 64);">
+# docker-compose build \
+  --build-arg http_proxy=http://&lt;プロキシサーバのIP&gt;:&lt;プロキシサーバのポート&gt; \
+  --build-arg https_proxy=http://&lt;プロキシサーバのIP&gt;:&lt;プロキシサーバのポート&gt;</pre>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	まとめ</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	今回は、Docker Composeの使い方を説明しました。複数のコンテナを使う場合は管理がしやすくなり、一つのコンテナでもオプション設定を何度も入力しなくてよくなります。Docker Composeを活用して、より効果的にDockerを使っていただければと思います。</p>
+<h2 style="box-sizing: inherit; clear: both; padding-bottom: 0.5rem; border-bottom: 4px solid rgb(251, 147, 149); padding-top: 30px; color: rgb(40, 38, 38); font-size: 1.25rem; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	最後に</h2>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	本連載は今回の第六回で最後となります。開発環境や試験環境としてDockerを利用したり、CIツールなどでビルド環境用コンテナとして利用したりするなど、いろいろな使い方ができますので、ぜひ活用していただければと思います。自分なりの使い方を発見するのも楽しいです。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	そして、最近ではコンテナを使うのは当たり前になってきている流れもあり、多数のコンテナを管理するケースも増えてきていて、コンテナのオーケストレーションツールである<a href="https://kubernetes.io/" style="box-sizing: inherit; background-color: transparent; color: rgb(111, 143, 236); text-decoration-line: none;" target="_blank">Kubernetes</a>はかなり注目が集まっています。コンテナ関係のセミナーに行くと、ほとんどのセッションがKubernetesの内容である、といったこともあります。Dockerを使ってみたこの機会に、ぜひKubernetesなどの動向も追ってみると面白いと思います。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	これまで読んでくださった方々、ありがとうございました。</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
+<p style="box-sizing: inherit; margin-bottom: 2em; color: rgb(73, 69, 69); line-height: 1.6; font-size: 16px; font-family: &quot;ヒラギノ角ゴPro W3&quot;, &quot;Hiragino Kaku Gothic Pro&quot;, メイリオ, Meiryo, &quot;ＭＳ Ｐゴシック&quot;, Verdana, Arial, sans-serif;">
+	&nbsp;</p>
